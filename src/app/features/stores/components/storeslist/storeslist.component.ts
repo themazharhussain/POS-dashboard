@@ -4,14 +4,19 @@ import { FormsModule } from "@angular/forms";
 import { Router } from "@angular/router";
 import { AccordionComponent } from "../../../../shared/accordion/accordion.component";
 import { countries } from "../../../../utils/country-codes";
-import { TranslateModule } from "@ngx-translate/core";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { ToastyService } from "../../../../core/services/toasty.service";
 @Component({
   selector: "app-storeslist",
   imports: [CommonModule, FormsModule, TranslateModule, AccordionComponent],
   templateUrl: "./storeslist.component.html",
 })
 export class StoreslistComponent {
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private toasty: ToastyService,
+    private translate: TranslateService,
+  ) {}
 
   public tabs: string[] = [
     "General",
@@ -292,11 +297,26 @@ export class StoreslistComponent {
     this.showShiftForm = !this.showShiftForm;
   }
 
+  saveEmployee() {
+    this.showAddEmployeeForm = false;
+    this.toasty.success(this.translate.instant("STORES_LOCATIONS.EMPLOYEE_SAVED"));
+  }
+  saveCashCounter() {
+    this.showCashForm = false;
+    this.toasty.success(this.translate.instant("STORES_LOCATIONS.CASH_COUNTER_SAVED"));
+  }
+  saveShift() {
+    this.showShiftForm = false;
+    this.toasty.success(this.translate.instant("STORES_LOCATIONS.SHIFT_SAVED"));
+  }
+
   toggle(i: number) {
     this.settings[i].open = !this.settings[i].open;
   }
 
   public selectedStore: any = this.stores[0];
+  public readonly regions = ["Riyadh", "Makkah", "Madinah", "Eastern Province", "Tabuk", "Hail", "Asir", "Jazan"];
+  public region = "Tabuk";
 
   selectStore(store: any) {
     this.selectedStore = store;

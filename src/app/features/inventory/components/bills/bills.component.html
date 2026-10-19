@@ -1,6 +1,6 @@
-<div class="grid grid-cols-1 gap-3 py-2 md:grid-cols-4">
+<div class="grid grid-cols-1 gap-3 py-2 xl:grid-cols-4">
   <!-- Left: Bill Table (3/4 width) -->
-  <div class="flex md:col-span-3">
+  <div class="flex min-w-0 xl:col-span-3">
     <div
       class="dashboard-card flex-grow overflow-x-auto rounded-2xl border-0 bg-[#F2F4F7] p-4 shadow-none"
     >
@@ -46,75 +46,82 @@
     </div>
   </div>
 
-  <!-- Right: Bill Details (1/4 width) -->
-  <div class="flex md:col-span-1">
-    <div
-      class="dashboard-card flex-grow rounded-2xl border-0 bg-[#F2F4F7] p-4 shadow-none"
-    >
-      <div class="flex h-full flex-col justify-between">
-        <!-- Customer Info & Items -->
-        <div>
-          <div class="flex items-center gap-3">
-            <img
-              src="https://i.pravatar.cc/300"
-              alt="Avatar Bottom"
-              class="mt-auto block w-10 rounded-full object-cover"
-            />
-            <div>
-              <h3 class="text-dark-bold-lg" translate>Rehan</h3>
-              <p translate>INVENTORY.CUSTOMER</p>
-            </div>
-          </div>
+  <!-- Right: details for the selected bill -->
+  <div class="flex min-w-0 xl:col-span-1">
+    <div class="dashboard-card flex flex-grow flex-col rounded-2xl border-0 bg-[#F2F4F7] p-4 shadow-none">
+      <div class="flex items-center gap-3">
+        <span class="bg-primary flex size-10 shrink-0 items-center justify-center rounded-full font-bold text-white" aria-hidden="true">
+          {{ selectedBill.user.charAt(0) }}
+        </span>
+        <div class="min-w-0">
+          <h3 class="text-dark-bold-lg truncate">{{ selectedBill.user }}</h3>
+          <p class="text-secondary-normal text-sm">{{ selectedBill.billNo }} · {{ selectedBill.dateTime }}</p>
+        </div>
+      </div>
 
-          <h3 class="text-dark-bold-lg my-5" translate>INVENTORY.BILL_ITEMS</h3>
+      <!-- Edit form, shown after pressing Edit Bill -->
+      <form *ngIf="editing; else billView" class="mt-5 flex flex-col gap-3" (ngSubmit)="saveEdit()">
+        <label class="flex flex-col gap-1 text-sm">
+          <span translate>INVENTORY.AMOUNT</span>
+          <input class="modal-input bg-white" type="number" min="0" name="amount" [(ngModel)]="draft.amount" />
+        </label>
+        <label class="flex flex-col gap-1 text-sm">
+          <span translate>INVENTORY.PAYMENT_METHOD</span>
+          <select class="modal-input bg-white" name="paymentMethod" [(ngModel)]="draft.paymentMethod">
+            <option *ngFor="let m of paymentMethods" [value]="m">{{ m }}</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 text-sm">
+          <span translate>INVENTORY.DESCRIPTION</span>
+          <input class="modal-input bg-white" name="description" [(ngModel)]="draft.description" />
+        </label>
+        <div class="mt-2 flex gap-2">
+          <button type="button" class="btn-tab btn-tab-not-active flex-1" (click)="cancelEdit()" translate>INVENTORY.CANCEL</button>
+          <button type="submit" class="btn-submit flex-1" translate>INVENTORY.SAVE_BILL</button>
+        </div>
+      </form>
 
-          <!-- Bill Items List -->
-          <ul>
-            <li
-              *ngFor="let item of items"
-              class="my-6 flex items-center justify-between"
-            >
-              <div class="flex gap-5">
-                <img
-                  [src]="item.avatar"
-                  alt="Avatar"
-                  class="mt-auto block h-10 w-10 rounded-full object-cover"
-                />
-                <div>
-                  <p class="font-bold">{{ item.name }}</p>
-                  <p>&times; {{ item.quantity }}</p>
-                </div>
+      <ng-template #billView>
+        <h3 class="text-dark-bold-lg mt-5 mb-2" translate>INVENTORY.BILL_ITEMS</h3>
+        <ul class="flex flex-col gap-4">
+          <li *ngFor="let item of items" class="flex items-center justify-between gap-3">
+            <div class="flex min-w-0 items-center gap-3">
+              <img [src]="item.image" alt="" class="size-10 shrink-0 rounded-full bg-white object-cover" />
+              <div class="min-w-0">
+                <p class="truncate font-bold">{{ item.name }}</p>
+                <p class="text-sm">&times; {{ item.quantity }}</p>
               </div>
-              <p class="font-bold">{{ item.price }}</p>
-            </li>
-          </ul>
+            </div>
+            <p class="shrink-0 font-bold">{{ item.price }}</p>
+          </li>
+        </ul>
+        <div class="border-gray-border/20 mt-4 flex justify-between border-t pt-3 font-bold">
+          <span translate>INVENTORY.TOTAL</span>
+          <span>{{ selectedBill.amount }}</span>
         </div>
+        <p class="text-secondary-normal mt-1 text-sm">{{ selectedBill.paymentMethod }} · {{ selectedBill.description }}</p>
+      </ng-template>
 
-        <!-- Action Buttons -->
-        <div class="mb-10">
-          <h3 class="text-dark-bold-lg my-5" translate>INVENTORY.ACTIONS</h3>
-          <div class="flex w-full items-center justify-center gap-10">
-            <!-- Log Bill -->
-            <button
-              class="bg-secondary text-primary hover:bg-secondary/50 h-28 w-28 rounded-lg font-bold shadow-lg"
-            >
-              <span class="block">
-                <i class="fa fa-microscope text-lg"></i>
-              </span>
-              <span class="block" translate>INVENTORY.LOG_BILL</span>
-            </button>
-
-            <!-- Edit Bill -->
-            <button
-              class="bg-secondary text-primary hover:bg-secondary/50 h-28 w-28 rounded-lg font-bold shadow-lg"
-            >
-              <span class="block">
-                <i class="fa fa-edit text-lg"></i>
-              </span>
-              <span class="block" translate>INVENTORY.EDIT_BILL</span>
-            </button>
-          </div>
-        </div>
+      <h3 class="text-dark-bold-lg mt-6 mb-3" translate>INVENTORY.ACTIONS</h3>
+      <div class="grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          class="bg-secondary text-primary hover:bg-secondary/50 flex h-24 flex-col items-center justify-center gap-1 rounded-lg font-bold shadow-lg"
+          (click)="logBill()"
+        >
+          <i class="fa fa-book text-lg" aria-hidden="true"></i>
+          <span translate>INVENTORY.LOG_BILL</span>
+        </button>
+        <button
+          type="button"
+          class="bg-secondary text-primary hover:bg-secondary/50 flex h-24 flex-col items-center justify-center gap-1 rounded-lg font-bold shadow-lg"
+          [class.ring-2]="editing"
+          [class.ring-primary]="editing"
+          (click)="startEdit()"
+        >
+          <i class="fa fa-edit text-lg" aria-hidden="true"></i>
+          <span translate>INVENTORY.EDIT_BILL</span>
+        </button>
       </div>
     </div>
   </div>

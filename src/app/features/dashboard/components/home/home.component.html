@@ -1,214 +1,185 @@
 <section class="animate-fade-in">
-  <div class="container px-3 py-1">
-    <!-- Page Title -->
-    <div class="mb-3">
-      <h2>{{ "DASHBOARD.TITLE" | translate }}</h2>
-    </div>
+  <div class="px-3 py-3 sm:px-4 lg:px-6">
+    <h2 class="mb-4">{{ "DASHBOARD.TITLE" | translate }}</h2>
 
-    <!-- Top 3 Cards: Daily Sales, Most Selling, Closings -->
-    <div class="mb-7 grid grid-cols-1 gap-6 md:gap-12 lg:grid-cols-3">
-      <!-- Daily Sales -->
-      <div class="dashboard-card custom-shadow">
-        <div class="flex-box-row-between">
-          <div>
-            <h3 class="text-dark-bold-lg mb-1">
-              {{ "DASHBOARD.DAILY_SALES" | translate }}
-            </h3>
-            <p class="text-secondary-normal">$1300000</p>
-          </div>
-          <i class="fas fa-ellipsis-h text-[#6C737F]"></i>
-        </div>
-
-        <div id="chart" class="py-4">
-          <apx-chart
-            [series]="lineChartOptions.series"
-            [chart]="lineChartOptions.chart"
-            [xaxis]="lineChartOptions.xaxis"
-            [dataLabels]="lineChartOptions.dataLabels"
-            [grid]="lineChartOptions.grid"
-            [stroke]="lineChartOptions.stroke"
-            [title]="lineChartOptions.title"
-          ></apx-chart>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <div class="grad-yellow h-10 w-10 rounded-full"></div>
+    <!-- First row: daily sales, best sellers in promotions, closings -->
+    <div class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 xl:grid-cols-3">
+      <div class="dashboard-card custom-shadow flex flex-col">
+        <h3 class="text-dark-bold-lg">{{ "DASHBOARD.DAILY_SALES" | translate }}</h3>
+        <p class="mt-1 text-2xl font-bold text-[#0e1726]">
+          {{ kpis.dailySales | currency: "USD" : "symbol" : "1.0-0" }}
+        </p>
+        <p class="text-emerald text-sm">
+          <i class="fas fa-arrow-up text-vsm" aria-hidden="true"></i>
+          {{ kpis.dailySalesChange }}% {{ "DASHBOARD.VS_YESTERDAY" | translate }}
+        </p>
+        <p class="text-secondary-normal mt-4 text-sm">{{ "DASHBOARD.SALES_TREND" | translate }}</p>
+        <apx-chart
+          class="-mx-2 block"
+          [series]="salesChart.series"
+          [chart]="salesChart.chart"
+          [xaxis]="salesChart.xaxis"
+          [yaxis]="salesChart.yaxis"
+          [dataLabels]="salesChart.dataLabels"
+          [grid]="salesChart.grid"
+          [stroke]="salesChart.stroke"
+          [colors]="salesChart.colors"
+          [fill]="salesChart.fill"
+        ></apx-chart>
+        <div class="mt-auto flex items-center gap-3 pt-2">
+          <div class="grad-yellow size-10 shrink-0 rounded-full"></div>
           <div>
             <p class="text-dark-bold">{{ "DASHBOARD.BRANCH_1" | translate }}</p>
-            <p class="text-emerald">
-              <i class="fas fa-chevron-up text-vsm mr-1"></i>
-              0.56%
+            <p class="text-emerald text-sm">
+              <i class="fas fa-chevron-up text-vsm" aria-hidden="true"></i> 0.56%
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Most Selling -->
       <div class="dashboard-card custom-shadow">
-        <div class="flex-box-row-between">
-          <div>
-            <h3 class="text-dark-bold-lg mb-1">
-              {{ "DASHBOARD.MOST_SELLING" | translate }}
-            </h3>
-            <p class="text-secondary-normal">$1300000</p>
-          </div>
-          <i class="fas fa-ellipsis-h text-[#6C737F]"></i>
-        </div>
-
-        <ul class="py-4">
-          <li
-            class="flex-box-row-between mb-2 rounded-lg bg-[#EDF9FC] px-4 py-3"
-            *ngFor="let item of topItems"
-          >
-            <p class="text-dark-bold">{{ item.code }}</p>
-            <p class="text-dark-bold">{{ item.desc }}</p>
-            <p class="text-emerald">
-              <i class="fas fa-chevron-up text-vsm mr-1"></i>
-              0.56%
-            </p>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Today's Closings -->
-      <div class="dashboard-card custom-shadow">
-        <div class="flex-box-row-between">
-          <div>
-            <h3 class="text-dark-bold-lg mb-1">
-              {{ "DASHBOARD.TODAYS_CLOSINGS" | translate }}
-            </h3>
-            <p class="text-secondary-normal">$1300000</p>
-          </div>
-          <i class="fas fa-ellipsis-h text-[#6C737F]"></i>
-        </div>
-
-        <div id="chart" class="py-4">
-          <apx-chart
-            [series]="lineChartOptions.series"
-            [chart]="lineChartOptions.chart"
-            [xaxis]="lineChartOptions.xaxis"
-            [dataLabels]="lineChartOptions.dataLabels"
-            [grid]="lineChartOptions.grid"
-            [stroke]="lineChartOptions.stroke"
-            [title]="lineChartOptions.title"
-          ></apx-chart>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <div class="bg-blue-light h-10 w-10 rounded-full"></div>
-          <div>
-            <p class="text-dark-bold">
-              {{ "DASHBOARD.ALL_BRANCHES" | translate }}
-            </p>
-            <p class="text-emerald">
-              <i class="fas fa-chevron-up text-vsm mr-1"></i>
-              0.56%
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Branch-wise Sales & Stock Notifications -->
-    <div class="mb-7 grid grid-cols-1 gap-6 md:gap-12 lg:grid-cols-3">
-      <!-- Branch-wise Sales -->
-      <div class="dashboard-card custom-shadow lg:col-span-2">
-        <h3 class="text-dark-bold-lg mb-1">
-          {{ "DASHBOARD.BRANCH_WISE_SALES" | translate }}
-        </h3>
-        <p class="text-secondary-normal">
-          {{ "DASHBOARD.BALANCE_NOTE" | translate }}
+        <h3 class="text-dark-bold-lg">{{ "DASHBOARD.MOST_SELLING" | translate }}</h3>
+        <p class="mt-1 text-2xl font-bold text-[#0e1726]">
+          {{ kpis.promoSales | currency: "USD" : "symbol" : "1.0-0" }}
         </p>
-
-        <div class="flex items-center gap-10 py-4 pl-2">
-          <div id="chart">
-            <apx-chart
-              [series]="donutChartOptioins.series"
-              [chart]="donutChartOptioins.chart"
-              [labels]="donutChartOptioins.labels"
-              [responsive]="donutChartOptioins.responsive"
-            ></apx-chart>
-          </div>
-
-          <div class="w-full">
-            <p class="text-secondary-normal">
-              {{ "DASHBOARD.TOTAL_BALANCE" | translate }}
-            </p>
-            <h2 class="my-2">$35,916.81</h2>
-
-            <p class="text-secondary-normal my-4 mb-2">
-              {{ "DASHBOARD.AVAILABLE_AMOUNT" | translate }}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Stock Notifications -->
-      <div class="dashboard-card custom-shadow md:col-span-1">
-        <div class="flex-box-row-between">
-          <h3 class="text-dark-bold-lg mb-1">
-            {{ "DASHBOARD.STOCK_NOTIFICATIONS" | translate }}
-          </h3>
-          <p>2</p>
-        </div>
-
-        <ul class="py-4">
+        <ul class="mt-4 flex flex-col gap-2">
           <li
-            class="flex-box-row-between border-gray-light2 mb-2 rounded-lg border-1 px-4 py-3"
-            *ngFor="let stock of stockItems"
+            *ngFor="let item of topItems"
+            class="grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-lg bg-[#EDF9FC] px-4 py-3"
           >
-            <div class="flex gap-2">
-              <div class="grad-yellow h-5 w-5 rounded-full"></div>
-              <p class="text-dark-bold">{{ stock.name }}</p>
-            </div>
-            <p class="text-red">{{ stock.qty }}</p>
+            <span class="text-dark-bold">{{ item.code }}</span>
+            <span class="text-dark-bold truncate">{{ item.desc }}</span>
+            <span class="text-emerald text-sm whitespace-nowrap">
+              <i class="fas fa-chevron-up text-vsm" aria-hidden="true"></i> {{ item.change }}%
+            </span>
           </li>
         </ul>
+      </div>
 
-        <div class="mb-2">
-          <button class="btn-primary h-12">
-            {{ "DASHBOARD.REMINDER" | translate }}
-          </button>
+      <div class="dashboard-card custom-shadow flex flex-col md:col-span-2 xl:col-span-1">
+        <h3 class="text-dark-bold-lg">{{ "DASHBOARD.TODAYS_CLOSINGS" | translate }}</h3>
+        <p class="mt-1 text-2xl font-bold text-[#0e1726]">
+          {{ kpis.closings | currency: "USD" : "symbol" : "1.0-0" }}
+        </p>
+        <p class="text-emerald text-sm">
+          <i class="fas fa-arrow-up text-vsm" aria-hidden="true"></i>
+          {{ kpis.closingsChange }}% {{ "DASHBOARD.VS_YESTERDAY" | translate }}
+        </p>
+        <p class="text-secondary-normal mt-4 text-sm">{{ "DASHBOARD.CLOSINGS_TREND" | translate }}</p>
+        <apx-chart
+          class="-mx-2 block"
+          [series]="closingsChart.series"
+          [chart]="closingsChart.chart"
+          [xaxis]="closingsChart.xaxis"
+          [yaxis]="closingsChart.yaxis"
+          [dataLabels]="closingsChart.dataLabels"
+          [grid]="closingsChart.grid"
+          [stroke]="closingsChart.stroke"
+          [colors]="closingsChart.colors"
+          [fill]="closingsChart.fill"
+        ></apx-chart>
+        <div class="mt-auto flex items-center gap-3 pt-2">
+          <div class="bg-blue-light size-10 shrink-0 rounded-full"></div>
+          <div>
+            <p class="text-dark-bold">{{ "DASHBOARD.ALL_BRANCHES" | translate }}</p>
+            <p class="text-emerald text-sm">
+              <i class="fas fa-chevron-up text-vsm" aria-hidden="true"></i> 0.56%
+            </p>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Top Selling Products -->
-    <div class="mb-7 grid grid-cols-1 gap-6 md:gap-12 lg:grid-cols-3">
-      <div class="dashboard-card custom-shadow py-3 lg:col-span-2">
-        <h3 class="text-dark-bold-lg mb-1">
-          {{ "DASHBOARD.TOP_SELLING_PRODUCTS" | translate }}
-        </h3>
+    <!-- Second row: branch split and low stock -->
+    <div class="mb-6 grid grid-cols-1 gap-4 md:gap-6 xl:grid-cols-3">
+      <div class="dashboard-card custom-shadow xl:col-span-2">
+        <h3 class="text-dark-bold-lg">{{ "DASHBOARD.BRANCH_WISE_SALES" | translate }}</h3>
+        <p class="text-secondary-normal">{{ "DASHBOARD.BALANCE_NOTE" | translate }}</p>
 
-        <ul class="py-4">
-          <li
-            class="flex-box-row-between border-secondary flex-wrap border-b-1 p-3"
-          >
-            <div class="flex items-center gap-4">
-              <a
-                class="flex-box-row bg-emerald/10 min-h-10 min-w-10 rounded-full"
-              >
-                <img src="/images/icons/arrow-up-right.svg" alt="Icon" />
-              </a>
-              <p class="text-dark-bold">
-                Cadbury Chocolate
-                <br />
-                <span class="text-secondary-normal">01.29.2024 / 09:36 AM</span>
-              </p>
-            </div>
-            <p class="text-emerald">
-              &#43; 337
-              <br />
-              <span class="text-secondary-normal">$ 4,805.00</span>
+        <div class="flex flex-col items-center gap-6 py-4 sm:flex-row sm:gap-10">
+          <apx-chart
+            class="shrink-0"
+            [series]="branchChart.series"
+            [chart]="branchChart.chart"
+            [labels]="branchChart.labels"
+            [colors]="branchChart.colors"
+            [legend]="branchChart.legend"
+            [responsive]="branchChart.responsive"
+          ></apx-chart>
+
+          <div class="w-full text-center sm:text-start">
+            <p class="text-secondary-normal">{{ "DASHBOARD.TOTAL_BALANCE" | translate }}</p>
+            <p class="my-2 text-3xl font-bold text-[#0e1726]">
+              {{ kpis.totalBalance | currency: "USD" }}
             </p>
+            <p class="text-secondary-normal mt-4">{{ "DASHBOARD.AVAILABLE_AMOUNT" | translate }}</p>
+            <p class="text-primary mt-1 text-xl font-semibold">
+              {{ kpis.available | currency: "USD" }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-card custom-shadow flex flex-col">
+        <div class="flex-box-row-between">
+          <h3 class="text-dark-bold-lg">{{ "DASHBOARD.STOCK_NOTIFICATIONS" | translate }}</h3>
+          <span class="rounded-full bg-[#F04438]/10 px-2.5 py-0.5 text-sm font-semibold text-[#F04438]">
+            {{ stockItems.length }}
+          </span>
+        </div>
+
+        <ul class="flex flex-col gap-2 py-4">
+          <li
+            *ngFor="let stock of stockItems"
+            class="flex-box-row-between border-gray-light2 rounded-lg border-1 px-4 py-3"
+          >
+            <div class="flex items-center gap-2">
+              <span class="grad-yellow size-5 shrink-0 rounded-full" aria-hidden="true"></span>
+              <span class="text-dark-bold">{{ stock.name }}</span>
+            </div>
+            <span [class]="stock.out ? 'text-red font-semibold' : 'text-red'">{{ stock.qty }}</span>
           </li>
         </ul>
 
-        <a class="text-dark-bold p-3">
-          {{ "DASHBOARD.SEE_ALL" | translate }}
-          <i class="fa fa-arrow-right ml-2"></i>
-        </a>
+        <button type="button" class="btn-primary mt-auto h-12" (click)="sendReminder()">
+          <i class="fas fa-bell me-2" aria-hidden="true"></i>
+          {{ "DASHBOARD.REMINDER" | translate }}
+        </button>
       </div>
+    </div>
+
+    <!-- Third row: top sellers -->
+    <div class="dashboard-card custom-shadow mb-6 py-3">
+      <h3 class="text-dark-bold-lg mb-1">{{ "DASHBOARD.TOP_SELLING_PRODUCTS" | translate }}</h3>
+
+      <ul class="py-2">
+        <li
+          *ngFor="let p of topSelling; let last = last"
+          class="flex items-center justify-between gap-4 p-3"
+          [class.border-b-1]="!last"
+          [class.border-secondary]="!last"
+        >
+          <div class="flex min-w-0 items-center gap-4">
+            <span class="flex-box-row bg-emerald/10 size-10 shrink-0 rounded-full" aria-hidden="true">
+              <img src="images/icons/arrow-up-right.svg" alt="" />
+            </span>
+            <p class="text-dark-bold min-w-0">
+              <span class="block truncate">{{ p.name }}</span>
+              <span class="text-secondary-normal text-sm">{{ p.time }}</span>
+            </p>
+          </div>
+          <p class="text-emerald shrink-0 text-end">
+            +{{ p.units }} <span class="text-secondary-normal text-sm">{{ "DASHBOARD.UNITS_SOLD" | translate }}</span>
+            <br />
+            <span class="text-secondary-normal text-sm">{{ p.revenue | currency: "USD" }}</span>
+          </p>
+        </li>
+      </ul>
+
+      <a routerLink="/inventory" class="text-dark-bold hover:text-primary inline-flex items-center gap-2 p-3">
+        {{ "DASHBOARD.SEE_ALL" | translate }}
+        <i class="fa fa-arrow-right rtl:rotate-180" aria-hidden="true"></i>
+      </a>
     </div>
   </div>
 </section>

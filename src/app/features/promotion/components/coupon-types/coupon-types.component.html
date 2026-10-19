@@ -22,12 +22,12 @@
         >
           <td
             class="font-bold text-black"
-            [ngClass]="{ 'rounded-l-lg text-white': activeRow === item }"
+            [ngClass]="{ 'rounded-s-lg text-white': activeRow === item }"
           >
             {{ item.number }}
           </td>
           <td>{{ item.code }}</td>
-          <td [ngClass]="{ 'rounded-r-lg': activeRow === item }">
+          <td [ngClass]="{ 'rounded-e-lg': activeRow === item }">
             {{ item.name }}
           </td>
         </tr>
@@ -37,11 +37,15 @@
 
   <!-- Right Panel: Coupon Settings Form -->
   <div class="right-col-wrapper dashboard-card custom-shadow">
-    <div class="flex min-h-screen flex-col justify-between">
+    <div class="flex flex-col justify-between lg:min-h-[70vh]">
       <!-- Form section -->
       <div>
+        <p *ngIf="activeRow" class="bg-secondary text-primary mb-3 inline-flex flex-wrap items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-semibold">
+          <span>{{ "PROMOTIONS.SELECTED" | translate }}:</span>
+          <span>#{{ activeRow.number }} · {{ activeRow.code }} · {{ activeRow.name }}</span>
+        </p>
         <h3 class="text-primary-lg" translate>PROMOTIONS.COUPON_SETTINGS</h3>
-        <form class="mb-2 flex-grow">
+        <form class="mb-2 flex-grow" (submit)="$event.preventDefault()">
           <!-- Row 1 -->
           <div class="promotion-form-row">
             <div class="form-group">
@@ -59,6 +63,9 @@
                 <option value="" disabled selected>
                   {{ "PROMOTIONS.SELECT" | translate }}
                 </option>
+                <option value="WELCOME10">WELCOME10</option>
+                <option value="RAMADAN25">RAMADAN25</option>
+                <option value="SUMMER15">SUMMER15</option>
               </select>
             </div>
             <div class="form-group">
@@ -67,6 +74,9 @@
                 <option value="" disabled selected>
                   {{ "PROMOTIONS.SELECT" | translate }}
                 </option>
+                <option value="Supplier">Supplier</option>
+                <option value="Store">Store</option>
+                <option value="Shared">Shared</option>
               </select>
             </div>
           </div>
@@ -79,6 +89,10 @@
                 <option value="" disabled selected>
                   {{ "PROMOTIONS.SELECT" | translate }}
                 </option>
+                <option value="Any">Any</option>
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+                <option value="Bank transfer">Bank transfer</option>
               </select>
             </div>
             <div class="form-group">
@@ -115,6 +129,10 @@
                 <option value="" disabled selected>
                   {{ "PROMOTIONS.SELECT" | translate }}
                 </option>
+                <option value="7 days">7 days</option>
+                <option value="15 days">15 days</option>
+                <option value="30 days">30 days</option>
+                <option value="90 days">90 days</option>
               </select>
             </div>
           </div>
@@ -135,15 +153,15 @@
 
       <!-- Action Buttons -->
       <div class="btn-action-wrapper">
-        <button class="btn-base btn-red">
+        <button type="button" (click)="deleteActive()" class="btn-base btn-red">
           <i class="fa fa-trash text-3xl"></i>
           <span translate>PROMOTIONS.DELETE</span>
         </button>
-        <button class="btn-base bg-primary">
+        <button type="button" (click)="print()" class="btn-base bg-primary">
           <i class="fa fa-print text-3xl"></i>
           <span translate>PROMOTIONS.PRINT_VOUCHERS</span>
         </button>
-        <button class="btn-base bg-primary">
+        <button type="button" (click)="edit()" class="btn-base bg-primary">
           <i class="fa fa-edit text-3xl"></i>
           <span translate>PROMOTIONS.EDIT_DETAILS</span>
         </button>

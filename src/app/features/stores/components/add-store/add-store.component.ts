@@ -1,8 +1,24 @@
 import { CommonModule, Location } from "@angular/common";
 import { Component } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { TranslateModule } from "@ngx-translate/core";
+import { Router } from "@angular/router";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { ToastyService } from "../../../../core/services/toasty.service";
 import { CreateEmployeeModalComponent } from "../../../../shared/create-employee-modal/create-employee-modal.component";
+
+interface ShiftRow {
+  name: string;
+  manual: boolean;
+  fromDate: string;
+  fromTime: string;
+  toTime: string;
+}
+
+interface CounterRow {
+  fromDate: string;
+  fromTime: string;
+  toTime: string;
+}
 
 @Component({
   selector: "app-add-store",
@@ -60,9 +76,45 @@ export class AddStoreComponent {
 
   public storeActiveTab: string = this.storeTabs[0];
   public currentActiveTabIndex: number = 0;
-  public isShiftAdded: boolean = false;
-  public isCashCounterAdded: boolean = false;
-  constructor(private location: Location) {}
+  public readonly cashCounterLimit = 4;
+  public readonly regions = [
+    "Riyadh",
+    "Makkah",
+    "Madinah",
+    "Eastern Province",
+    "Qassim",
+    "Asir",
+    "Tabuk",
+    "Hail",
+    "Jazan",
+  ];
+  public state = this.regions[0];
+  public employeeQuery = "";
+  public shifts: ShiftRow[] = [this.newShift()];
+  public cashCounters: CounterRow[] = [this.newCounter()];
+
+  constructor(
+    private location: Location,
+    private router: Router,
+    private toasty: ToastyService,
+    private translate: TranslateService,
+  ) {}
+
+  get filteredEmployees() {
+    const q = this.employeeQuery.trim().toLowerCase();
+    return q
+      ? this.employees.filter((e) =>
+          `${e.id} ${e.name} ${e.position}`.toLowerCase().includes(q),
+        )
+      : this.employees;
+  }
+
+  private newShift(): ShiftRow {
+    return { name: "", manual: false, fromDate: "", fromTime: "", toTime: "" };
+  }
+  private newCounter(): CounterRow {
+    return { fromDate: "", fromTime: "", toTime: "" };
+  }
 
   setActiveTab(tab: string) {
     this.storeActiveTab = tab;
@@ -80,26 +132,34 @@ export class AddStoreComponent {
     }
   }
   cancel() {
-    alert("Cancelled");
+    this.toasty.info(this.translate.instant("COMMON.CANCELLED"));
+    this.router.navigate(["/stores"]);
   }
 
   finish() {
-    alert("Finished!");
+    this.toasty.success(this.translate.instant("STORES_LOCATIONS.STORE_CREATED"));
+    this.router.navigate(["/stores"]);
   }
   goBack() {
     this.location.back();
   }
+  /** The last row is the "new" row: adding keeps it and opens a fresh one. */
   addShift() {
-    this.isShiftAdded = true;
+    this.shifts = [...this.shifts, this.newShift()];
   }
-  deleteShift() {
-    this.isShiftAdded = !this.isShiftAdded;
+  deleteShift(i: number) {
+    this.shifts = this.shifts.filter((_, idx) => idx !== i);
   }
-  addCashCounter(){
-    this.isCashCounterAdded = true
+  addCashCounter() {
+    if (this.cashCounters.length >= this.cashCounterLimit) return;
+    this.cashCounters = [...this.cashCounters, this.newCounter()];
   }
-  deleteCashCounter(){
-    this.isCashCounterAdded = !this.isCashCounterAdded;
+  deleteCashCounter(i: number) {
+    this.cashCounters = this.cashCounters.filter((_, idx) => idx !== i);
+  }
+  removeEmployee(emp: { id: string; name: string }) {
+    this.employees = this.employees.filter((e) => e !== emp);
+    this.toasty.info(this.translate.instant("STORES_LOCATIONS.EMPLOYEE_REMOVED", { name: emp.name }));
   }
   public showModal = false;
 
@@ -110,9 +170,7 @@ export class AddStoreComponent {
   confirmCreateEmployee(confirmed: boolean) {
     this.showModal = false;
     if (confirmed) {
-      console.log("Employee is added");
-    } else {
-      console.log("Cancelled");
+      this.toasty.success(this.translate.instant("STORES_LOCATIONS.EMPLOYEE_ADDED"));
     }
   }
 }

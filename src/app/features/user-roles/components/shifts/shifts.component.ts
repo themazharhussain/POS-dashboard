@@ -1,6 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { Component } from "@angular/core";
-import { TranslateModule } from "@ngx-translate/core";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { ToastyService } from "../../../../core/services/toasty.service";
 import { AssignShiftModalComponent } from "../assign-shift-modal/assign-shift-modal.component";
 import { ChangeShiftModalComponent } from "../change-shift-modal/change-shift-modal.component";
 
@@ -15,6 +16,11 @@ import { ChangeShiftModalComponent } from "../change-shift-modal/change-shift-mo
   templateUrl: "./shifts.component.html",
 })
 export class ShiftsComponent {
+  constructor(
+    private toasty: ToastyService,
+    private translate: TranslateService,
+  ) {}
+
   public showAddShiftModal = false;
   public showChangeShiftModal = false;
 
@@ -28,17 +34,13 @@ export class ShiftsComponent {
   confirmAssignShift(confirmed: boolean) {
     this.showAddShiftModal = false;
     if (confirmed) {
-      console.log("Shift is assigned!");
-    } else {
-      console.log("Shift is cancel");
+      this.toasty.success(this.translate.instant("USER_ROLES.SHIFT_ASSIGNED"));
     }
   }
   confirmChangeShift(confirmed: boolean) {
     this.showChangeShiftModal = false;
     if (confirmed) {
-      console.log("Shift is changed");
-    } else {
-      console.log("Cancelled");
+      this.toasty.success(this.translate.instant("USER_ROLES.SHIFT_CHANGED"));
     }
   }
 }

@@ -4,11 +4,11 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class AuthService {
-  private readonly mockEmail = 'test@gmail.com';
-  private readonly mockPassword = '123456';
+  /** Front-end only demo account. There is no backend behind this app. */
+  static readonly DEMO = { email: 'test@gmail.com', password: '123456' };
 
   login(email: string, password: string): boolean {
-    if (email === this.mockEmail && password === this.mockPassword) {
+    if (email.toLowerCase() === AuthService.DEMO.email && password === AuthService.DEMO.password) {
       localStorage.setItem('token', 'mock-jwt-token'); 
       return true;
     }

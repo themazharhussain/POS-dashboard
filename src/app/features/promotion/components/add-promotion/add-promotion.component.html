@@ -9,9 +9,9 @@
     <h2 translate>PROMOTIONS.ADD_NEW_PROMOTION</h2>
   </div>
 
-  <div class="mb-7 grid grid-cols-1 gap-10 px-6 py-4 md:grid-cols-5">
+  <div class="mb-7 grid grid-cols-1 gap-6 px-3 py-4 md:px-6 lg:grid-cols-5 [&>*]:min-w-0">
     <!-- Promotion Form -->
-    <div class="bg-white md:col-span-3">
+    <div class="bg-white lg:col-span-3">
       <form class="mb-2 flex-grow">
         <div class="add-promotion-row">
           <div class="form-group">
@@ -74,6 +74,10 @@
             <label translate>PROMOTIONS.SELECT_WEEK_DAYS</label>
             <select class="input general-input">
               <option translate>PROMOTIONS.SELECT</option>
+              <option value="Every day">Every day</option>
+              <option value="Weekdays">Weekdays</option>
+              <option value="Weekends">Weekends</option>
+              <option value="Friday only">Friday only</option>
             </select>
           </div>
           <div class="form-group">
@@ -143,7 +147,7 @@
 
     <!-- Categories Section -->
     <div
-      class="dashboard-card custom-shadow bg-white-snow rounded-xl px-3 py-4 md:col-span-2"
+      class="dashboard-card custom-shadow bg-white-snow rounded-xl px-3 py-4 lg:col-span-2"
     >
       <h3 class="text-primary-lg" translate>PROMOTIONS.CATEGORIES</h3>
       <hr class="mt-2" />
@@ -152,7 +156,7 @@
 
     <!-- Selected Items -->
     <div
-      class="dashboard-card custom-shadow bg-white-snow rounded-xl px-3 py-4 md:col-span-3"
+      class="dashboard-card custom-shadow bg-white-snow rounded-xl px-3 py-4 lg:col-span-3"
     >
       <h3 class="text-primary-lg" translate>PROMOTIONS.SELECTED_ITEMS</h3>
       <hr class="mt-2" />
@@ -167,41 +171,33 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td class="rounded-l-lg">Pepsi 1litre</td>
-              <td>500</td>
+            <tr *ngFor="let item of selectedItems">
+              <td class="rounded-s-lg">{{ item.name }}</td>
+              <td>{{ item.price }}</td>
               <td>
-                <!-- Settings Checkboxes -->
                 <div class="flex flex-wrap gap-2">
-                  <ng-container
-                    *ngFor="
-                      let color of [
-                        'teal',
-                        'red',
-                        'orange',
-                        'emerald',
-                        'purple',
-                        'red-crimson',
-                      ]
-                    "
-                  >
-                    <div class="custom-checkbox-wrapper">
-                      <label>
-                        <input
-                          type="checkbox"
-                          checked
-                          class="peer checkbox-{{ color }} rounded-full"
-                        />
-                        <span class="checkbox-svg"><check-icon /></span>
-                      </label>
-                    </div>
-                  </ng-container>
+                  <div *ngFor="let color of settingColors" class="custom-checkbox-wrapper">
+                    <label>
+                      <input type="checkbox" checked class="peer checkbox-{{ color }} rounded-full" />
+                      <span class="checkbox-svg"><check-icon /></span>
+                    </label>
+                  </div>
                 </div>
               </td>
-              <td class="rounded-r-lg text-center">
-                <button>
-                  <i class="fa fa-trash text-red"></i>
+              <td class="rounded-e-lg text-center">
+                <button
+                  type="button"
+                  (click)="removeItem(item)"
+                  class="rounded p-2 hover:bg-red/10"
+                  [attr.aria-label]="'PROMOTIONS.REMOVE_ITEM' | translate: { name: item.name }"
+                >
+                  <i class="fa fa-trash text-red" aria-hidden="true"></i>
                 </button>
+              </td>
+            </tr>
+            <tr *ngIf="selectedItems.length === 0" class="!bg-transparent">
+              <td colspan="4" class="text-secondary-normal py-8 text-center font-normal">
+                {{ "PROMOTIONS.NO_ITEMS" | translate }}
               </td>
             </tr>
           </tbody>
@@ -211,30 +207,34 @@
 
     <!-- Items List -->
     <div
-      class="dashboard-card custom-shadow bg-white-snow overflow-x-auto rounded-xl px-3 py-4 md:col-span-2"
+      class="dashboard-card custom-shadow bg-white-snow overflow-x-auto rounded-xl px-3 py-4 lg:col-span-2"
     >
       <h3 class="text-primary-lg" translate>PROMOTIONS.ITEMS</h3>
       <hr class="mt-2" />
       <div class="relative my-3 flex-1 rounded-lg bg-[#87888C1A]">
-        <span
-          class="absolute top-1/2 left-3 -translate-y-1/2 transform text-gray-500"
-        >
+        <span class="pointer-events-none absolute top-1/2 -translate-y-1/2 text-gray-500 ltr:left-3 rtl:right-3" aria-hidden="true">
           <i class="fas fa-search"></i>
         </span>
         <input
-          id="search"
-          type="text"
+          type="search"
+          name="productSearch"
+          [(ngModel)]="search"
           [placeholder]="'PROMOTIONS.SEARCH' | translate"
-          class="w-full bg-transparent py-4 pr-4 pl-10 outline-none"
+          [attr.aria-label]="'PROMOTIONS.SEARCH' | translate"
+          class="w-full bg-transparent py-3 outline-none ltr:pr-4 ltr:pl-10 rtl:pr-10 rtl:pl-4"
         />
       </div>
       <div
-        *ngFor="let product of products"
+        *ngFor="let product of filteredProducts"
         class="bg-secondary flex-box-row-between mb-2 rounded-lg px-3 py-4"
       >
         <p class="text-primary-sm">{{ product.name }}</p>
-        <button (click)="addProduct(product)">
-          <i class="fa fa-plus-circle text-primary cursor-pointer text-2xl"></i>
+        <button
+          type="button"
+          (click)="addProduct(product)"
+          [attr.aria-label]="'PROMOTIONS.ADD_ITEM_NAMED' | translate: { name: product.name }"
+        >
+          <i class="fa fa-plus-circle text-primary cursor-pointer text-2xl" aria-hidden="true"></i>
         </button>
       </div>
     </div>
@@ -242,10 +242,10 @@
 
   <!-- Form Buttons -->
   <div class="flex flex-col gap-3 md:flex-row md:justify-center">
-    <button (click)="submit()" class="btn-add" translate>
+    <button type="button" (click)="submit(true)" class="btn-add border-primary text-primary border bg-white" translate>
       PROMOTIONS.SAVE_AS_DRAFT
     </button>
-    <button (click)="submit()" class="btn-add" translate>
+    <button type="button" (click)="submit(false)" class="btn-add" translate>
       PROMOTIONS.CREATE_PROMOTION
     </button>
   </div>
@@ -255,5 +255,5 @@
   [isOpen]="showModal"
   [product]="selectedProduct"
   (close)="showModal = false"
-  (submit)="handlePromotionSubmit($event)"
+  (confirmed)="handlePromotionSubmit($event)"
 ></app-add-modal>

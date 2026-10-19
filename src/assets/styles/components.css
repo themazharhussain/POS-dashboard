@@ -97,7 +97,7 @@
   }
 
   .btn-add {
-    @apply flex w-full min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-white md:w-auto text-lg;
+    @apply flex w-full min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-white md:w-auto text-base md:text-lg whitespace-nowrap;
   }
 
   .btn-submit {
@@ -244,12 +244,13 @@
   /*                                              App Tabs                                                        */
   /*-----------------------------------------------------------------------------------------------------------------*/
 
+  /* One scrollable row on every size, so six tabs never stack into a tall column on phones. */
   .tabs-container {
-    @apply flex flex-col w-full md:flex-row gap-2;
+    @apply flex w-full min-w-0 flex-nowrap gap-2 overflow-x-auto pb-1 [scrollbar-width:thin];
   }
 
   .btn-tab {
-    @apply flex-shrink-0 px-6 py-5 h-10 whitespace-nowrap transition duration-500 rounded-lg font-bold text-lg flex items-center justify-center border border-primary;
+    @apply flex-shrink-0 px-4 md:px-6 h-10 whitespace-nowrap transition duration-300 rounded-lg font-bold text-sm md:text-lg flex items-center justify-center border border-primary;
   }
 
   .btn-tab-active {
@@ -317,7 +318,12 @@
   /*-----------------------------------------------------------------------------------------------------------------*/
 
   .dashboard-card {
-    @apply rounded-lg border-1 border-gray-50 px-3 py-2;
+    @apply min-w-0 rounded-lg border-1 border-gray-50 px-3 py-2;
+  }
+
+  /* Wrap any wide table in this so it scrolls inside its card instead of stretching the page. */
+  .table-scroll {
+    @apply relative w-full min-w-0 overflow-x-auto;
   }
 
   /*-----------------------------------------------------------------------------------------------------------------*/
@@ -414,7 +420,7 @@
   }
 
   .btn-wholesale {
-    @apply shadow-lg w-[100px] h-[100px] font-bold rounded-lg text-center px-2;
+    @apply shadow-lg w-full min-h-[96px] font-bold rounded-lg text-center px-2 py-2 text-xs sm:text-sm flex flex-col items-center justify-center gap-1;
   }
 
   .btn-active {
@@ -502,11 +508,11 @@
   }
 
   .left-col-wrapper {
-    @apply min-h-screen md:col-span-1 flex-grow rounded-2xl shadow-none border-0 bg-[#F2F4F7] p-4 overflow-x-auto;
+    @apply min-w-0 md:min-h-screen md:col-span-1 flex-grow rounded-2xl shadow-none border-0 bg-[#F2F4F7] p-4 overflow-x-auto;
   }
 
   .right-col-wrapper {
-    @apply min-h-screen md:col-span-2 flex-grow border border-black/10 rounded-2xl bg-white-snow p-4 overflow-x-auto;
+    @apply min-w-0 md:min-h-screen md:col-span-2 flex-grow border border-black/10 rounded-2xl bg-white-snow p-4 overflow-x-auto;
   }
 
   .btn-action-wrapper {
@@ -538,7 +544,7 @@
   /*-----------------------------------------------------------------------------------------------------------------*/
 
   .reports-label-wrapper {
-    @apply flex items-center justify-between md:justify-start gap-5;
+    @apply flex items-center justify-between md:justify-start gap-3 md:gap-5;
   }
 
   .reports-label-wrapper > label {
@@ -546,7 +552,7 @@
   }
 
   .reports-label-wrapper > input {
-    @apply mt-0 w-70 md:w-50 text-gray-border;
+    @apply mt-0 w-full min-w-0 max-w-70 md:w-50 text-gray-border;
   }
 
   /*-----------------------------------------------------------------------------------------------------------------*/

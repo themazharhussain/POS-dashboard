@@ -1,26 +1,29 @@
 <section class="mb-5">
-  <div class="container px-3 py-1">
+  <div class="px-3 py-3 sm:px-4 lg:px-6">
     <!-- Page Title Section -->
     <div class="mb-3 flex items-center gap-3">
       <div>
-        <button (click)="goBack()">
+        <button type="button" (click)="goBack()" [attr.aria-label]="'COMMON.GO_BACK' | translate">
           <i class="fa fa-circle-chevron-left btn-back"></i>
         </button>
       </div>
       <h2 translate>USER_ROLES.ADD_NEW_USER</h2>
     </div>
-    <form>
+    <form (ngSubmit)="submit()" novalidate>
 <div
       class="dashboard-card custom-shadow border-white-light mb-3 px-5 py-3 md:pb-20"
     >
       <!-- User Details Inputs -->
       <div class="form-row">
         <div class="form-group">
-          <label>
+          <label for="user-firstName">
             {{ "USER_ROLES.FIRST_NAME" | translate }}
             <span class="text-red">*</span>
           </label>
           <input
+            id="user-firstName"
+            name="firstName"
+            [(ngModel)]="user.firstName"
             class="input border-white-light"
             type="text"
             placeholder="{{ 'USER_ROLES.ENTER' | translate }}"
@@ -29,11 +32,14 @@
         </div>
 
         <div class="form-group">
-          <label>
+          <label for="user-surname">
             {{ "USER_ROLES.SURNAME" | translate }}
             <span class="text-red">*</span>
           </label>
           <input
+            id="user-surname"
+            name="surname"
+            [(ngModel)]="user.surname"
             class="input border-white-light"
             type="text"
             placeholder="{{ 'USER_ROLES.ENTER' | translate }}"
@@ -42,11 +48,14 @@
         </div>
 
         <div class="form-group">
-          <label>
+          <label for="user-email">
             {{ "USER_ROLES.EMAIL" | translate }}
             <span class="text-red">*</span>
           </label>
           <input
+            id="user-email"
+            name="email"
+            [(ngModel)]="user.email"
             class="input border-white-light"
             type="email"
             placeholder="{{ 'USER_ROLES.ENTER_EMAIL' | translate }}"
@@ -54,9 +63,9 @@
           />
         </div>
 
-        <div class="flex items-center gap-2 md:mt-12 md:ml-10">
-          <input class="accent-primary block" type="checkbox" />
-          <label class="text-slate-gray">
+        <div class="flex items-center gap-2 md:mt-12 md:ms-10">
+          <input id="user-booked" name="booked" [(ngModel)]="user.booked" class="accent-primary block" type="checkbox" />
+          <label for="user-booked" class="text-slate-gray">
             {{ "USER_ROLES.BOOKED" | translate }}
           </label>
         </div>
@@ -70,7 +79,7 @@
           <label>{{ "USER_ROLES.PHONE_NUMBER" | translate }}</label>
           <div class="border-white-light mt-2 flex items-center rounded border">
             <select
-              class="border-white-light block bg-white px-2 py-2 outline-none"
+              class="border-white-light block shrink-0 bg-white px-2 py-2 outline-none"
               [(ngModel)]="selectedDialCode"
               name="dialCode"
             >
@@ -81,20 +90,26 @@
                 {{ country.flag }} &nbsp; {{ country.code }}
               </option>
             </select>
-            <span class="text-slate-gray ml-3 flex items-center font-medium">
+            <span class="text-slate-gray ms-3 flex shrink-0 items-center font-medium">
               {{ selectedDialCode }}
             </span>
             <input
-              class="ml-2 block rounded px-2 py-2 outline-none"
-              type="text"
+              class="ms-2 block min-w-0 flex-1 rounded px-2 py-2 outline-none"
+              type="tel"
+              name="phone"
+              inputmode="tel"
+              aria-label="Phone number"
               [(ngModel)]="phoneNumber"
             />
           </div>
         </div>
 
         <div class="form-group">
-          <label>{{ "USER_ROLES.LOGIN_ID" | translate }}</label>
+          <label for="user-loginId">{{ "USER_ROLES.LOGIN_ID" | translate }}</label>
           <input
+            id="user-loginId"
+            name="loginId"
+            [(ngModel)]="user.loginId"
             class="input border-white-light"
             type="text"
             placeholder="ID"
@@ -102,11 +117,14 @@
         </div>
 
         <div class="form-group">
-          <label>
+          <label for="user-password">
             {{ "USER_ROLES.PASSWORD" | translate }}
             <span class="text-red">*</span>
           </label>
           <input
+            id="user-password"
+            name="password"
+            [(ngModel)]="user.password"
             class="input border-white-light"
             type="password"
             placeholder="{{ 'USER_ROLES.ENTER_PASSWORD' | translate }}"
@@ -120,8 +138,11 @@
         class="col-span-4 grid w-full grid-cols-1 gap-3 md:mt-2 md:grid-cols-2 lg:grid-cols-4"
       >
         <div class="form-group md:col-span-2">
-          <label>{{ "USER_ROLES.ADDRESS" | translate }}</label>
+          <label for="user-address">{{ "USER_ROLES.ADDRESS" | translate }}</label>
           <input
+            id="user-address"
+            name="address"
+            [(ngModel)]="user.address"
             class="input border-white-light"
             type="text"
             placeholder="{{ 'USER_ROLES.ENTER_ADDRESS' | translate }}"
@@ -129,8 +150,11 @@
         </div>
 
         <div class="form-group">
-          <label>{{ "USER_ROLES.CITY" | translate }}</label>
+          <label for="user-city">{{ "USER_ROLES.CITY" | translate }}</label>
           <input
+            id="user-city"
+            name="city"
+            [(ngModel)]="user.city"
             class="input border-white-light"
             type="text"
             placeholder="{{ 'USER_ROLES.ENTER_CITY' | translate }}"
@@ -142,25 +166,32 @@
         class="col-span-4 grid w-full grid-cols-1 gap-3 md:mt-2 md:grid-cols-2 lg:grid-cols-4"
       >
         <div class="form-group md:col-span-2">
-          <label>{{ "USER_ROLES.ADDRESS2" | translate }}</label>
+          <label for="user-address2">{{ "USER_ROLES.ADDRESS2" | translate }}</label>
           <input
+            id="user-address2"
+            name="address2"
+            [(ngModel)]="user.address2"
             class="input border-white-light"
             type="text"
             placeholder="{{ 'USER_ROLES.ENTER_ADDRESS2' | translate }}"
           />
         </div>
 
-        <div class="form-group flex w-full gap-5">
+        <div class="form-group flex w-full gap-3">
           <div class="w-1/2">
-            <label class="block">{{ "USER_ROLES.STATE" | translate }}</label>
-            <select class="input border-white-light">
-              <option>Select</option>
+            <label for="user-state" class="block">{{ "USER_ROLES.STATE" | translate }}</label>
+            <select id="user-state" name="state" [(ngModel)]="user.state" class="input border-white-light">
+              <option value="">{{ "USER_ROLES.SELECT_STATE" | translate }}</option>
+              <option *ngFor="let st of states" [value]="st">{{ st }}</option>
             </select>
           </div>
 
           <div class="w-1/2">
-            <label class="block">{{ "USER_ROLES.ZIP" | translate }}</label>
+            <label for="user-zip" class="block">{{ "USER_ROLES.ZIP" | translate }}</label>
             <input
+            id="user-zip"
+            name="zip"
+            [(ngModel)]="user.zip"
               class="input border-white-light"
               type="text"
               placeholder="{{ 'USER_ROLES.ENTER_ZIP' | translate }}"
@@ -174,11 +205,14 @@
         class="col-span-4 grid w-full grid-cols-1 gap-3 md:mt-2 md:grid-cols-2 lg:grid-cols-4"
       >
         <div class="form-group">
-          <label>
+          <label for="user-authCard">
             {{ "USER_ROLES.AUTH_CARD_NO" | translate }}
             <span class="text-red">*</span>
           </label>
           <input
+            id="user-authCard"
+            name="authCard"
+            [(ngModel)]="user.authCard"
             class="input border-white-light"
             type="password"
             placeholder="{{ 'USER_ROLES.ENTER_CARD' | translate }}"
@@ -187,11 +221,14 @@
         </div>
 
         <div class="form-group">
-          <label>
+          <label for="user-pin">
             {{ "USER_ROLES.PIN_POS" | translate }}
             <span class="text-red">*</span>
           </label>
           <input
+            id="user-pin"
+            name="pin"
+            [(ngModel)]="user.pin"
             class="input border-white-light"
             type="password"
             placeholder="{{ 'USER_ROLES.ENTER_PIN' | translate }}"
@@ -200,8 +237,11 @@
         </div>
 
         <div class="form-group">
-          <label>{{ "USER_ROLES.CASH_DRAWER" | translate }}</label>
+          <label for="user-drawer">{{ "USER_ROLES.CASH_DRAWER" | translate }}</label>
           <input
+            id="user-drawer"
+            name="drawer"
+            [(ngModel)]="user.drawer"
             class="input border-white-light"
             type="text"
             placeholder="{{ 'USER_ROLES.ENTER_DRAWER' | translate }}"
@@ -214,18 +254,21 @@
         class="col-span-4 grid w-full grid-cols-1 gap-3 md:mt-2 md:grid-cols-2 lg:grid-cols-4"
       >
         <div class="form-group">
-          <label class="mb-2 block">
+          <label for="user-biometrics" class="mb-2 block">
             {{ "USER_ROLES.BIOMETRICS" | translate }}
             <span class="text-red">*</span>
           </label>
           <div class="relative">
             <input
+            id="user-biometrics"
+            name="biometrics"
+            [(ngModel)]="user.biometrics"
               class="input border-white-light"
               type="text"
               placeholder="{{ 'USER_ROLES.ADD_FINGERPRINTS' | translate }}"
               required
             />
-            <span class="absolute inset-y-0 right-2 flex items-center pl-3">
+            <span class="pointer-events-none absolute inset-y-0 flex items-center ltr:right-2 rtl:left-2" aria-hidden="true">
               <i class="fas fa-fingerprint text-slate-gray text-2xl"></i>
             </span>
           </div>
@@ -235,7 +278,7 @@
 
     <!-- Submit Button -->
     <div class="form-group flex justify-center md:mt-10">
-      <button type="submit" (click)="submit()" class="btn-primary h-12 md:w-30">
+      <button type="submit" class="btn-primary h-12 md:w-30">
         {{ "USER_ROLES.SUBMIT" | translate }}
       </button>
     </div>

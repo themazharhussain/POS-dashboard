@@ -2,53 +2,53 @@
 <div class="flex min-h-screen flex-col justify-between">
   <div class="form-group space-y-8 p-4">
     <!-- First Row -->
-    <div class="grid grid-cols-2 gap-12 md:grid-cols-4">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-8 xl:grid-cols-4">
       <div>
         <label class="text-dark-bold mb-1 block">
           {{ "USER_ROLES.ID_NUMBER" | translate }}
         </label>
-        <input type="number" value="22222222" class="input-style" />
+        <input type="text" [(ngModel)]="draft.id" class="input-style" readonly />
       </div>
       <div>
         <label class="text-dark-bold mb-1 block">
           {{ "USER_ROLES.NAME" | translate }}
         </label>
-        <input type="text" value="Amir" class="input-style" />
+        <input type="text" [(ngModel)]="draft.name" class="input-style" [readonly]="!editing" />
       </div>
       <div>
         <label class="text-dark-bold mb-1 block">
           {{ "USER_ROLES.SURNAME" | translate }}
         </label>
-        <input type="text" value="Shaaqe" class="input-style" />
+        <input type="text" [(ngModel)]="draft.sName" class="input-style" [readonly]="!editing" />
       </div>
       <div>
         <label class="text-dark-bold mb-1 block">
           {{ "USER_ROLES.PHONE_NUMBER" | translate }}
         </label>
-        <input type="tel" value="22222222" class="input-style" />
+        <input type="tel" [(ngModel)]="draft.phone" class="input-style" [readonly]="!editing" />
       </div>
     </div>
 
     <!-- Second Row -->
-    <div class="grid grid-cols-2 gap-12 md:grid-cols-4">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-8 xl:grid-cols-4">
       <div>
         <label class="text-dark-bold mb-1 block">
           {{ "USER_ROLES.ROLE" | translate }}
         </label>
-        <input type="text" value="Admin" class="input-style" />
+        <input type="text" value="Admin" class="input-style" [readonly]="!editing" />
       </div>
       <div>
         <label class="text-dark-bold mb-1 block">
           {{ "USER_ROLES.LOGIN_ID" | translate }}
         </label>
-        <input type="text" value="Amir" class="input-style" />
+        <input type="text" value="Amir" class="input-style" [readonly]="!editing" />
       </div>
       <div>
         <label class="text-dark-bold mb-1 block">
           {{ "USER_ROLES.PASSWORD" | translate }}
         </label>
         <span class="flex items-center">
-          <input type="password" value="*********" class="input-style" />
+          <input type="password" value="*********" class="input-style" [readonly]="!editing" />
           <i class="fa fa-eye"></i>
         </span>
       </div>
@@ -57,20 +57,20 @@
           {{ "USER_ROLES.AUTH_CARD_NO" | translate }}
         </label>
         <span class="flex items-center">
-          <input type="password" value="*********" class="input-style" />
+          <input type="password" value="*********" class="input-style" [readonly]="!editing" />
           <i class="fa fa-eye"></i>
         </span>
       </div>
     </div>
 
     <!-- Third Row -->
-    <div class="grid grid-cols-2 gap-12 md:grid-cols-4">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-8 xl:grid-cols-4">
       <div>
         <label class="text-dark-bold mb-1 block">
           {{ "USER_ROLES.PIN_POS" | translate }}
         </label>
         <span class="flex items-center">
-          <input type="password" value="*********" class="input-style" />
+          <input type="password" value="*********" class="input-style" [readonly]="!editing" />
           <i class="fa fa-eye"></i>
         </span>
       </div>
@@ -78,14 +78,14 @@
         <label class="text-dark-bold mb-1 block">
           {{ "USER_ROLES.MAX_OPENED_BILLS" | translate }}
         </label>
-        <input type="number" value="10" class="input-style" />
+        <input type="number" value="10" class="input-style" [readonly]="!editing" />
       </div>
       <div>
         <label class="text-dark-bold mb-1 block">
           {{ "USER_ROLES.CASH_DRAWER" | translate }}
         </label>
         <span class="flex items-center">
-          <input type="password" value="*********" class="input-style" />
+          <input type="password" value="*********" class="input-style" [readonly]="!editing" />
           <i class="fa fa-eye"></i>
         </span>
       </div>
@@ -95,41 +95,53 @@
         </label>
         <div class="flex items-center gap-2">
           <span>{{ "USER_ROLES.NOT_BLOCKED" | translate }}</span>
-          <input type="checkbox" class="accent-primary h-4 w-4" />
+          <input type="checkbox" class="accent-primary h-4 w-4" [disabled]="!editing" />
         </div>
       </div>
     </div>
 
     <!-- Fourth Row -->
-    <div class="grid grid-cols-2 gap-12 md:grid-cols-4">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-8 xl:grid-cols-4">
       <div>
         <label class="text-dark-bold mb-1 block">
           {{ "USER_ROLES.EMAIL" | translate }}
         </label>
-        <input type="email" value="admin@example.com" class="input-style" />
+        <input type="email" [(ngModel)]="draft.email" class="input-style" [readonly]="!editing" />
       </div>
       <div>
         <label class="text-dark-bold mb-1 block">
           {{ "USER_ROLES.USER_WINDOW" | translate }}
         </label>
-        <input type="text" value="MainWindow" class="input-style" />
+        <input type="text" value="MainWindow" class="input-style" [readonly]="!editing" />
       </div>
     </div>
   </div>
 
   <!-- Action Buttons -->
   <div class="mb-5 flex flex-wrap justify-end gap-4 md:gap-8">
-    <button class="btn-base btn-red">
-      <i class="fa fa-trash text-3xl"></i>
-      <span>{{ "USER_ROLES.DELETE_USER" | translate }}</span>
-    </button>
-    <button class="btn-base bg-primary">
-      <i class="fa fa-fingerprint text-3xl"></i>
-      <span>{{ "USER_ROLES.ADD_FINGERPRINTS" | translate }}</span>
-    </button>
-    <button class="btn-base bg-primary">
-      <i class="fa fa-edit text-3xl"></i>
-      <span>{{ "USER_ROLES.EDIT_USER_DETAILS" | translate }}</span>
-    </button>
+    <ng-container *ngIf="!editing; else editActions">
+      <button type="button" class="btn-base btn-red" (click)="remove()">
+        <i class="fa fa-trash text-3xl"></i>
+        <span>{{ "USER_ROLES.DELETE_USER" | translate }}</span>
+      </button>
+      <button type="button" class="btn-base bg-primary" (click)="addFingerprints()" [disabled]="scanning">
+        <i class="fa fa-fingerprint text-3xl" [class.animate-pulse]="scanning"></i>
+        <span>{{ (scanning ? "USER_ROLES.SCANNING" : "USER_ROLES.ADD_FINGERPRINTS") | translate }}</span>
+      </button>
+      <button type="button" class="btn-base bg-primary" (click)="editing = true">
+        <i class="fa fa-edit text-3xl"></i>
+        <span>{{ "USER_ROLES.EDIT_USER_DETAILS" | translate }}</span>
+      </button>
+    </ng-container>
+    <ng-template #editActions>
+      <button type="button" class="btn-base bg-gray-500" (click)="cancel()">
+        <i class="fa fa-xmark text-3xl"></i>
+        <span>{{ "STORES_LOCATIONS.CANCEL" | translate }}</span>
+      </button>
+      <button type="button" class="btn-base bg-primary" (click)="save()">
+        <i class="fa fa-floppy-disk text-3xl"></i>
+        <span>{{ "COMMON.SAVE" | translate }}</span>
+      </button>
+    </ng-template>
   </div>
 </div>

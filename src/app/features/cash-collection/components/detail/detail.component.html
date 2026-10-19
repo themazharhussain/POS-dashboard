@@ -1,10 +1,11 @@
 <!-- Cash Collection Page -->
 <section>
+  <ng-container *ngIf="employeeData; else notFound">
   <div class="container px-3 py-1">
     <!-- Page Title and Back Button -->
     <div class="mb-3 flex items-center gap-3">
       <div>
-        <button (click)="goBack()">
+        <button type="button" (click)="goBack()" [attr.aria-label]="'COMMON.GO_BACK' | translate">
           <i class="fa fa-circle-chevron-left btn-back"></i>
         </button>
       </div>
@@ -23,8 +24,8 @@
           <h3 class="text-primary my-3 text-2xl font-bold">
             {{ "CASH_COLLECTION.VIEW_COUNTERS" | translate }}
           </h3>
-          <button class="btn-submit">
-            <i class="fa fa-print mr-2"></i>
+          <button type="button" class="btn-submit" (click)="print()">
+            <i class="fa fa-print me-2" aria-hidden="true"></i>
             {{ "CASH_COLLECTION.PRINT" | translate }}
           </button>
         </div>
@@ -184,6 +185,12 @@
                 >
                   {{ "CASH_COLLECTION.RE_COUNT" | translate }}
                 </span>
+                <span *ngIf="employeeData.status === 'Accepted'" class="submitted">
+                  {{ "CASH_COLLECTION.ACCEPTED" | translate }}
+                </span>
+                <span *ngIf="employeeData.status === 'Rejected'" class="recount">
+                  {{ "CASH_COLLECTION.REJECTED" | translate }}
+                </span>
               </p>
             </div>
           </div>
@@ -214,19 +221,28 @@
 
       <!-- Action Buttons -->
       <div class="mt-10 flex flex-wrap gap-2 md:justify-end">
-        <button class="btn-submit bg-gradient-to-r from-[#335C67] to-[#2D9596]">
-          <i class="fas fa-check-circle mr-1"></i>
+        <button type="button" class="btn-submit bg-gradient-to-r from-[#335C67] to-[#2D9596]" (click)="setStatus('Accepted')">
+          <i class="fas fa-check-circle me-1" aria-hidden="true"></i>
           {{ "CASH_COLLECTION.ACCEPT" | translate }}
         </button>
-        <button class="btn-submit bg-gradient-to-r from-[#FF4D4D] to-[#992E2E]">
-          <i class="fas fa-times-circle mr-1"></i>
+        <button type="button" class="btn-submit bg-gradient-to-r from-[#FF4D4D] to-[#992E2E]" (click)="setStatus('Rejected')">
+          <i class="fas fa-times-circle me-1" aria-hidden="true"></i>
           {{ "CASH_COLLECTION.REJECT" | translate }}
         </button>
-        <button class="btn-submit bg-gradient-to-r from-[#FF4D4D] to-[#8E3224]">
-          <i class="fas fa-sync-alt mr-1"></i>
+        <button type="button" class="btn-submit bg-gradient-to-r from-[#FF4D4D] to-[#8E3224]" (click)="setStatus('Re-Count')">
+          <i class="fas fa-sync-alt me-1" aria-hidden="true"></i>
           {{ "CASH_COLLECTION.RE_COUNT" | translate }}
         </button>
       </div>
     </div>
   </div>
+  </ng-container>
+  <ng-template #notFound>
+    <div class="flex-box-col gap-3 px-6 py-24 text-center">
+      <i class="fas fa-search text-primary/40 text-5xl" aria-hidden="true"></i>
+      <h2>{{ "COMMON.NOT_FOUND_TITLE" | translate }}</h2>
+      <p class="text-secondary-normal">{{ "COMMON.NOT_FOUND_TEXT" | translate }}</p>
+      <button type="button" class="btn-submit mt-2" (click)="goBack()">{{ "COMMON.GO_BACK" | translate }}</button>
+    </div>
+  </ng-template>
 </section>

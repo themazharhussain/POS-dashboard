@@ -1,117 +1,74 @@
 <section>
   <div class="container px-3 py-1">
     <div class="mb-3 flex items-center gap-3">
-      <div>
-        <button (click)="goBack()">
-          <i class="fa fa-circle-chevron-left btn-back"></i>
-        </button>
-      </div>
+      <button type="button" (click)="goBack()" [attr.aria-label]="'COMMON.GO_BACK' | translate">
+        <i class="fa fa-circle-chevron-left btn-back rtl:rotate-180"></i>
+      </button>
       <h2 translate>PURCHASING.ADD_NEW_ORDER</h2>
     </div>
-    <div
-      class="dashboard-card border-secondary mb-10 flex flex-grow flex-col justify-between rounded-2xl pb-10 shadow-lg md:px-5"
+
+    <form
+      class="dashboard-card border-secondary mb-10 flex min-w-0 flex-grow flex-col justify-between rounded-2xl pb-10 shadow-lg md:px-5"
+      (ngSubmit)="saveOrder()"
     >
-      <div class="mx-2">
-        <div class="flex-grow">
-          <!-- First Grid Section -->
-          <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-5">
-            <div class="form-group">
-              <label class="block" translate>PURCHASING.SELECT_SUPPLIER</label>
-              <select name="" class="input border-white-light" value="">
-                <option value="" translate>PURCHASING.SEARCH_BY_ID</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label translate>PURCHASING.REFERENCE_NO</label>
-              <input
-                class="input border-white-light"
-                name=""
-                value=""
-                type="text"
-                placeholder="{{ 'PURCHASING.ENTER' | translate }}"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label translate>PURCHASING.INVOICE_NO</label>
-              <input
-                class="input border-white-light"
-                name=""
-                type="number"
-                value=""
-                placeholder="{{ 'PURCHASING.ENTER' | translate }}"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label translate>PURCHASING.POSTING_DATE</label>
-              <input
-                class="input border-white-light"
-                name=""
-                type="date"
-                value=""
-                placeholder="{{ 'PURCHASING.ENTER' | translate }}"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label translate>PURCHASING.DELIVERY_DATE</label>
-              <input
-                class="input border-white-light"
-                name=""
-                type="date"
-                value=""
-                placeholder="{{ 'PURCHASING.ENTER' | translate }}"
-                required
-              />
-            </div>
+      <div class="mx-2 min-w-0">
+        <!-- Order header -->
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div class="form-group">
+            <label class="block" for="po-supplier" translate>PURCHASING.SELECT_SUPPLIER</label>
+            <select id="po-supplier" name="supplier" class="input border-white-light" [(ngModel)]="header.supplier" required>
+              <option value="" disabled>{{ "PURCHASING.SEARCH_BY_ID" | translate }}</option>
+              <option *ngFor="let s of suppliers" [value]="s.id">{{ s.id }} · {{ s.name }}</option>
+            </select>
           </div>
 
-          <!-- Second Grid Section -->
-          <div class="form-row">
-            <div class="form-group">
-              <label class="block" translate>PURCHASING.ADD_PRODUCTS</label>
-              <input
-                class="input border-white-light hover:cursor-pointer"
-                type="text"
-                placeholder="{{ 'PURCHASING.SEARCH_BY_ID' | translate }}"
-                (click)="openProductModal()"
-                readonly
-              />
-            </div>
+          <div class="form-group">
+            <label for="po-ref" translate>PURCHASING.REFERENCE_NO</label>
+            <input id="po-ref" class="input border-white-light" name="reference" type="text" [(ngModel)]="header.reference" [placeholder]="'PURCHASING.ENTER' | translate" />
+          </div>
 
-            <div class="form-group">
-              <label translate>PURCHASING.DUE_DATE</label>
-              <input
-                name=""
-                class="input border-white-light"
-                type="date"
-                value=""
-                placeholder="{{ 'PURCHASING.WRITE_SOMETHING' | translate }}"
-                required
-              />
-            </div>
+          <div class="form-group">
+            <label for="po-invoice" translate>PURCHASING.INVOICE_NO</label>
+            <input id="po-invoice" class="input border-white-light" name="invoiceNo" type="text" inputmode="numeric" [(ngModel)]="header.invoiceNo" [placeholder]="'PURCHASING.ENTER' | translate" />
+          </div>
+
+          <div class="form-group">
+            <label for="po-posting" translate>PURCHASING.POSTING_DATE</label>
+            <input id="po-posting" class="input border-white-light" name="postingDate" type="date" [(ngModel)]="header.postingDate" />
+          </div>
+
+          <div class="form-group">
+            <label for="po-delivery" translate>PURCHASING.DELIVERY_DATE</label>
+            <input id="po-delivery" class="input border-white-light" name="deliveryDate" type="date" [(ngModel)]="header.deliveryDate" [min]="header.postingDate" />
           </div>
         </div>
 
-        <div class="my-4 md:mt-8">
-          <p class="flex items-center gap-10">
-            <span class="text-xl font-semibold" translate>
-              PURCHASING.ADDED_PRODUCTS
-            </span>
-            <span class="text-slate-gray" translate>
-              {{ "PURCHASING.TOTAL_PRODUCTS" | translate }}
-              <span class="font-semibold text-black">&nbsp;1</span>
-            </span>
-          </p>
+        <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="form-group">
+            <label class="block" translate>PURCHASING.ADD_PRODUCTS</label>
+            <button type="button" class="input border-white-light flex items-center justify-between text-start text-gray-500" (click)="openProductModal()">
+              <span translate>PURCHASING.SEARCH_BY_ID</span>
+              <i class="fa fa-plus"></i>
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label for="po-due" translate>PURCHASING.DUE_DATE</label>
+            <input id="po-due" name="dueDate" class="input border-white-light" type="date" [(ngModel)]="header.dueDate" [min]="header.postingDate" />
+          </div>
+        </div>
+
+        <!-- Lines -->
+        <div class="my-4 flex flex-wrap items-center gap-x-10 gap-y-1 md:mt-8">
+          <span class="text-xl font-semibold" translate>PURCHASING.ADDED_PRODUCTS</span>
+          <span class="text-slate-gray">
+            {{ "PURCHASING.TOTAL_PRODUCTS" | translate }}
+            <span class="font-semibold text-black">&nbsp;{{ products.length }}</span>
+          </span>
         </div>
 
         <div class="table-divider"></div>
-        <div class="my-4 grid grid-cols-1 overflow-auto pb-4">
+        <div class="table-scroll my-4 pb-4">
           <table class="product-table">
             <thead>
               <tr class="table-heading-row">
@@ -124,224 +81,123 @@
                 <th translate>PURCHASING.DISCOUNT_PERCENT</th>
                 <th translate>PURCHASING.DISCOUNT_AMOUNT</th>
                 <th translate>PURCHASING.SELECT_WAREHOUSE</th>
-                <th translate>PURCHASING.VAT_CODE</th>
+                <th translate>PURCHASING.VAT_PERCENT</th>
                 <th translate>PURCHASING.TOTAL</th>
                 <th translate>PURCHASING.TOTAL_WITH_TAX</th>
+                <th><span class="sr-only" translate>COMMON.ACTIONS</span></th>
               </tr>
             </thead>
             <tbody>
-              <tr
-                *ngFor="let product of products"
-                class="table-body-row text-center text-[#666666]"
-              >
+              <tr *ngFor="let product of products; let i = index" class="table-body-row text-center text-[#666666]">
                 <td>{{ product.id }}</td>
-                <td>{{ product.name }}</td>
+                <td class="whitespace-nowrap">{{ product.name }}</td>
+                <td><input class="table-input" type="number" min="1" [name]="'qty' + i" [(ngModel)]="product.quantity" /></td>
+                <td><input class="table-input" type="text" [name]="'uom' + i" [(ngModel)]="product.uom" /></td>
+                <td><input class="table-input" type="number" min="0" step="0.01" [name]="'price' + i" [(ngModel)]="product.price" /></td>
+                <td>{{ product.stockInHand }}</td>
+                <td><input class="table-input" type="number" min="0" max="100" [name]="'disc' + i" [(ngModel)]="product.discountPercent" /></td>
+                <td>{{ discountAmount(product) | number: "1.2-2" }}</td>
                 <td>
-                  <input
-                    class="table-input"
-                    name="quantity"
-                    type="text"
-                    [value]="product.quantity"
-                  />
-                </td>
-                <td>
-                  <input
-                    class="table-input"
-                    name="uom"
-                    type="text"
-                    [value]="product.uom"
-                  />
-                </td>
-                <td>
-                  <input
-                    class="table-input"
-                    name="price"
-                    type="text"
-                    [value]="product.price"
-                  />
-                </td>
-                <td>
-                  <input
-                    class="table-input"
-                    name="stockInHand"
-                    type="text"
-                    [value]="product.stockInHand"
-                  />
-                </td>
-                <td>
-                  <input
-                    class="table-input"
-                    name="discountPercent"
-                    type="text"
-                    [value]="product.discountPercent"
-                  />
-                </td>
-                <td>
-                  <input
-                    class="table-input"
-                    name="discountAmount"
-                    type="text"
-                    [value]="product.discountAmount"
-                  />
-                </td>
-                <td>
-                  <select class="table-input" name="warehouse">
-                    <option translate>PURCHASING.SELECT</option>
+                  <select class="table-input min-w-40" [name]="'wh' + i" [(ngModel)]="product.warehouse">
+                    <option *ngFor="let w of warehouses" [value]="w">{{ w }}</option>
                   </select>
                 </td>
+                <td><input class="table-input" type="number" min="0" max="100" [name]="'vat' + i" [(ngModel)]="product.vatPercent" /></td>
+                <td>{{ lineTotal(product) | number: "1.2-2" }}</td>
+                <td class="font-semibold text-black">{{ lineTotalWithTax(product) | number: "1.2-2" }}</td>
                 <td>
-                  <input
-                    class="table-input"
-                    name="vatCode"
-                    type="text"
-                    [value]="product.vatCode"
-                  />
+                  <button type="button" class="text-red-500 hover:text-red-700" (click)="removeLine(product)" [attr.aria-label]="'COMMON.REMOVE' | translate">
+                    <i class="fa fa-trash"></i>
+                  </button>
                 </td>
-                <td>
-                  <input
-                    class="table-input"
-                    name="total"
-                    type="text"
-                    [value]="product.total"
-                  />
-                </td>
-                <td>
-                  <input
-                    class="table-input"
-                    name="totalWithTax"
-                    type="text"
-                    [value]="product.totalWithTax"
-                  />
-                </td>
+              </tr>
+              <tr *ngIf="!products.length">
+                <td colspan="13" class="py-6 text-center text-gray-500" translate>PURCHASING.PRODUCTS_REQUIRED</td>
               </tr>
             </tbody>
           </table>
         </div>
 
+        <!-- Invoice data -->
         <div class="table-divider mt-5"></div>
-        <div class="my-4 flex flex-col gap-4">
-          <p class="text-xl font-semibold">
-            <span translate>PURCHASING.INVOICE_DATA</span>
-          </p>
-
-          <p class="invoice-text">
-            <span translate>PURCHASING.TOTAL_WITHOUT_TAX</span>
-            :
-            <span class="invoice-span">200000</span>
-          </p>
-
-          <div class="flex flex-col gap-4 md:flex-row">
-            <p class="invoice-text">
-              <span translate>PURCHASING.DISCOUNT_PERCENTAGE</span>
-              :
-              <span class="invoice-span">5&#37;</span>
-            </p>
-            <p class="invoice-text">
-              <span translate>PURCHASING.DISCOUNT_AMOUNT</span>
-              :
-              <span class="invoice-span">300</span>
-            </p>
-          </div>
-
-          <p class="invoice-text">
-            <span translate>PURCHASING.FREIGHT</span>
-            :
-            <span class="invoice-span">500</span>
-          </p>
-
-          <p class="invoice-text">
-            <span translate>PURCHASING.TOTAL_TAX</span>
-            :
-            <span class="invoice-span">2000</span>
-          </p>
-
-          <p class="invoice-text">
-            <span translate>PURCHASING.TOTAL_WITH_TAX</span>
-            :
-            <span class="invoice-span">22,250.02</span>
-          </p>
-
-          <p class="invoice-text">
-            <span translate>PURCHASING.TOTAL_WITH_TAX</span>
-            :
-            <span class="invoice-span">2000</span>
-          </p>
-
-          <p class="invoice-text">
-            <span translate>PURCHASING.GROSS_TOTAL</span>
-            :
-            <span class="invoice-span">2000</span>
-          </p>
+        <div class="my-4 grid grid-cols-1 gap-x-10 gap-y-4 md:grid-cols-2">
+          <p class="text-xl font-semibold md:col-span-2" translate>PURCHASING.INVOICE_DATA</p>
+          <p class="invoice-text"><span translate>PURCHASING.TOTAL_WITHOUT_TAX</span>: <span class="invoice-span">{{ totalWithoutTax | number: "1.2-2" }}</span></p>
+          <p class="invoice-text"><span translate>PURCHASING.DISCOUNT_PERCENTAGE</span>: <span class="invoice-span">{{ discountPercent | number: "1.0-2" }}%</span></p>
+          <p class="invoice-text"><span translate>PURCHASING.DISCOUNT_AMOUNT</span>: <span class="invoice-span">{{ totalDiscount | number: "1.2-2" }}</span></p>
+          <p class="invoice-text"><span translate>PURCHASING.TOTAL_TAX</span>: <span class="invoice-span">{{ totalTax | number: "1.2-2" }}</span></p>
+          <p class="invoice-text"><span translate>PURCHASING.TOTAL_WITH_TAX</span>: <span class="invoice-span">{{ totalWithTax | number: "1.2-2" }}</span></p>
+          <label class="invoice-text flex items-center gap-2">
+            <span translate>PURCHASING.FREIGHT</span>:
+            <input class="table-input w-28" type="number" min="0" name="freight" [(ngModel)]="header.freight" />
+          </label>
+          <p class="invoice-text"><span translate>PURCHASING.GROSS_TOTAL</span>: <span class="invoice-span">{{ grossTotal | number: "1.2-2" }}</span></p>
         </div>
 
-        <p class="mt-2 mb-3 text-xl font-semibold" translate>
-          PURCHASING.FINAL_DATA
-        </p>
-
-        <div class="justify-between lg:flex">
-          <div class="gap-2 md:flex">
-            <div class="mt-1">
-              <label translate>PURCHASING.SELECT_BUYER</label>
-              <select class="input">
-                <option translate>PURCHASING.BUYER</option>
+        <!-- Final data -->
+        <p class="mt-2 mb-3 text-xl font-semibold" translate>PURCHASING.FINAL_DATA</p>
+        <div class="flex flex-col gap-6 lg:flex-row lg:justify-between">
+          <div class="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:max-w-2xl">
+            <div>
+              <label for="po-buyer" translate>PURCHASING.SELECT_BUYER</label>
+              <select id="po-buyer" class="input" name="buyer" [(ngModel)]="header.buyer">
+                <option value="">{{ "PURCHASING.BUYER" | translate }}</option>
+                <option *ngFor="let b of buyers" [value]="b">{{ b }}</option>
               </select>
             </div>
-            <div class="mt-1">
-              <label translate>PURCHASING.REMARKS</label>
-              <input
-                class="input"
-                type="text"
-                placeholder="{{ 'PURCHASING.WRITE_SOMETHING' | translate }}"
-              />
+            <div>
+              <label for="po-remarks" translate>PURCHASING.REMARKS</label>
+              <input id="po-remarks" class="input" type="text" name="remarks" [(ngModel)]="header.remarks" [placeholder]="'PURCHASING.WRITE_SOMETHING' | translate" />
             </div>
           </div>
 
-          <div class="col-span-3 my-4 flex flex-col justify-end gap-4">
-            <p class="invoice-text">
-              <span translate>PURCHASING.TOTAL_AMOUNT</span>
-              :
-              <span class="font-bold text-black">2000</span>
-            </p>
-            <p class="invoice-text">
-              <span translate>PURCHASING.SUPPLIER_DISCOUNT</span>
-              :
-              <span class="font-bold text-black">2000</span>
-            </p>
-            <p class="invoice-text">
-              <span translate>PURCHASING.PAYABLE_AMOUNT</span>
-              :
-              <span class="font-bold text-black">2000</span>
-            </p>
+          <div class="flex flex-col gap-4">
+            <p class="invoice-text"><span translate>PURCHASING.TOTAL_AMOUNT</span>: <span class="font-bold text-black">{{ grossTotal | number: "1.2-2" }}</span></p>
+            <label class="invoice-text flex items-center gap-2">
+              <span translate>PURCHASING.SUPPLIER_DISCOUNT</span> (%):
+              <input class="table-input w-20" type="number" min="0" max="100" name="supplierDiscountPercent" [(ngModel)]="header.supplierDiscountPercent" />
+              <span class="font-bold text-black">−{{ supplierDiscount | number: "1.2-2" }}</span>
+            </label>
+            <p class="invoice-text"><span translate>PURCHASING.PAYABLE_AMOUNT</span>: <span class="text-lg font-bold text-black">{{ payable | number: "1.2-2" }} {{ "PURCHASING.CURRENCY" | translate }}</span></p>
           </div>
         </div>
       </div>
 
-      <div class="flex flex-wrap justify-center gap-3 md:mt-10">
-        <button class="btn-submit" translate>PURCHASING.COPY_FROM</button>
-
-        <button class="btn-submit" translate>PURCHASING.COPY_TO</button>
-
-        <button (click)="openInvoiceModal()" class="btn-submit" translate>
-          PURCHASING.GENERATE_INVOICE
+      <div class="mt-8 grid grid-cols-2 gap-3 px-2 sm:flex sm:flex-wrap sm:justify-center md:mt-10">
+        <button type="button" class="btn-submit" (click)="copyFrom()">
+          <i class="fa fa-file-import ltr:mr-2 rtl:ml-2"></i><span translate>PURCHASING.COPY_FROM</span>
         </button>
-
-        <button class="btn-submit" translate>PURCHASING.SAVE_ORDER</button>
-
-        <button class="btn-submit">
-          <i class="fa fa-file-pen mr-2"></i>
-          <span translate>PURCHASING.DRAFT_ORDER</span>
+        <button type="button" class="btn-submit" (click)="copyTo()">
+          <i class="fa fa-copy ltr:mr-2 rtl:ml-2"></i><span translate>PURCHASING.COPY_TO</span>
+        </button>
+        <button type="button" class="btn-submit" (click)="openInvoiceModal()">
+          <i class="fa fa-file-invoice ltr:mr-2 rtl:ml-2"></i><span translate>PURCHASING.GENERATE_INVOICE</span>
+        </button>
+        <button type="button" class="btn-submit" (click)="draftOrder()">
+          <i class="fa fa-file-pen ltr:mr-2 rtl:ml-2"></i><span translate>PURCHASING.DRAFT_ORDER</span>
+        </button>
+        <button type="submit" class="btn-submit col-span-2">
+          <i class="fa fa-floppy-disk ltr:mr-2 rtl:ml-2"></i><span translate>PURCHASING.SAVE_ORDER</span>
         </button>
       </div>
-    </div>
+    </form>
   </div>
 </section>
+
 <app-add-product-modal
   [isOpen]="isAddProductModalOpen"
+  [addedIds]="addedIds"
   (close)="closeProductModal()"
-  (submit)="handleProductSubmit($event)"
+  (confirmed)="handleProductsSelected($event)"
 ></app-add-product-modal>
+
 <app-invoice-modal
   [isOpen]="isInvoiceModalOpen"
+  [invoiceItems]="invoiceLines"
+  [supplierName]="supplierName"
+  [invoiceNo]="header.invoiceNo"
+  [issuedOn]="header.postingDate"
+  [dueOn]="header.dueDate"
+  [total]="payable"
   (close)="closeInvoiceModal()"
-  (submit)="handleProductSubmit($event)"
 ></app-invoice-modal>

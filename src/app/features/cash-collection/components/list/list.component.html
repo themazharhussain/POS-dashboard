@@ -1,9 +1,9 @@
 <section class="mb-5 min-h-screen">
-  <div class="container px-3 py-1">
+  <div class="px-3 py-3 sm:px-4 lg:px-6">
     <h2><span translate>CASH_COLLECTION.TITLE</span></h2>
 
     <div
-      class="animate-fade-in my-3 flex flex-col items-center justify-between gap-2 md:flex-row"
+      class="animate-fade-in my-3 flex flex-col items-stretch justify-between gap-3 md:flex-row md:items-center"
     >
       <div class="tabs-container" role="tablist">
         <button
@@ -19,17 +19,16 @@
           {{ cashCollectionTabTranslationMap[tab] | translate }}
         </button>
       </div>
-      <button
-        class="text-primary relative mr-2 w-full text-end text-lg md:w-1/4"
+      <label
+        *ngIf="activeTab === 'Daily Cash'"
+        class="text-primary flex w-full shrink-0 items-center gap-2 md:w-auto"
       >
-        <span translate>CASH_COLLECTION.SORT_BY</span>
-        <i class="fa fa-calendar-days ml-2 text-3xl"></i>
-        <input
-          #dateInput
-          type="datetime-local"
-          class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-        />
-      </button>
+        <i class="fa fa-arrow-down-wide-short text-xl" aria-hidden="true"></i>
+        <span class="whitespace-nowrap" translate>CASH_COLLECTION.SORT_BY</span>
+        <select class="modal-input mt-0 min-w-0 flex-1 md:w-56" [(ngModel)]="sortKey" name="sortKey">
+          <option *ngFor="let o of sortOptions" [value]="o.key">{{ o.label | translate }}</option>
+        </select>
+      </label>
     </div>
 
     <div
@@ -58,7 +57,7 @@
           </thead>
           <tbody>
             <tr
-              *ngFor="let cash of dailyCash"
+              *ngFor="let cash of sortedDailyCash"
               (click)="goToDetails(cash)"
               class="table-body-row cursor-pointer text-[#666666]"
             >

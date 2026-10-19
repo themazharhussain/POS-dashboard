@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ToastyService } from '../../../../core/services/toasty.service';
 
 @Component({
   selector: 'app-bills',
@@ -93,28 +94,44 @@ export class BillsComponent {
   ];
 
   public items = [
-    {
-      name: "Dairy Milk",
-      quantity: 3,
-      price: 222,
-      avatar: "https://i.pravatar.cc/300?img=1",
-    },
-    {
-      name: "KitKat",
-      quantity: 2,
-      price: 180,
-      avatar: "https://i.pravatar.cc/300?img=2",
-    },
-    {
-      name: "Snickers",
-      quantity: 1,
-      price: 150,
-      avatar: "https://i.pravatar.cc/300?img=3",
-    },
+    { name: "Dairy Milk", quantity: 3, price: 222, image: "/images/products/image-6.png" },
+    { name: "KitKat", quantity: 2, price: 180, image: "/images/products/image-7.png" },
+    { name: "Snickers", quantity: 1, price: 150, image: "/images/products/image-8.png" },
   ];
+
+  public readonly paymentMethods = ["Cash", "Credit Card", "Debit Card", "Bank Transfer", "UPI"];
+  public editing = false;
+  public draft = { amount: 0, paymentMethod: "", description: "" };
+
+  constructor(
+    private toasty: ToastyService,
+    private translate: TranslateService,
+  ) {}
+
    public selectedBill: any = this.bills[0];
 
-    selectUser(bill: any) {
+  selectUser(bill: any) {
     this.selectedBill = bill;
+    this.editing = false;
+  }
+
+  logBill() {
+    this.toasty.success(this.translate.instant("INVENTORY.BILL_LOGGED", { bill: this.selectedBill.billNo }));
+  }
+
+  startEdit() {
+    const { amount, paymentMethod, description } = this.selectedBill;
+    this.draft = { amount, paymentMethod, description };
+    this.editing = true;
+  }
+
+  cancelEdit() {
+    this.editing = false;
+  }
+
+  saveEdit() {
+    Object.assign(this.selectedBill, this.draft);
+    this.editing = false;
+    this.toasty.success(this.translate.instant("INVENTORY.BILL_UPDATED", { bill: this.selectedBill.billNo }));
   }
 }

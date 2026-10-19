@@ -1,37 +1,72 @@
 <div *ngIf="isOpen" class="modal-overlay" (click)="handleClose()">
-  <div class="modal-content" (click)="$event.stopPropagation()">
-    <div class="my-3">
+  <div
+    class="modal-content flex max-h-[100dvh] flex-col overflow-x-hidden md:h-auto md:max-h-[85vh] md:max-w-[560px]"
+    role="dialog"
+    aria-modal="true"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="flex items-center justify-between gap-3">
       <h3 class="text-primary-lg" translate>PURCHASING.SELECT_PRODUCTS</h3>
+      <button type="button" class="text-xl text-gray-500 hover:text-gray-800" (click)="handleClose()" [attr.aria-label]="'COMMON.CLOSE' | translate">
+        <i class="fa fa-xmark"></i>
+      </button>
+    </div>
 
-      <div class="my-5 flex items-center justify-between gap-3">
-        <input
-          class="modal-input mt-0"
-          [placeholder]="'PURCHASING.SEARCH' | translate"
-        />
-        <button class="btn-modal">
-          <i class="fa fa-filter mr-2"></i>
-          <span translate>PURCHASING.FILTER</span>
-        </button>
-      </div>
-
-      <ul
-        *ngFor="let product of products"
-        class="flex-box-row-between text-primary m-3 border-b border-gray-300 pb-2 text-lg"
+    <div class="my-4 flex items-center gap-3">
+      <input
+        class="modal-input mt-0 min-w-0 flex-1"
+        type="search"
+        [(ngModel)]="query"
+        [placeholder]="'PURCHASING.SEARCH' | translate"
+      />
+      <button
+        type="button"
+        class="btn-modal w-auto shrink-0 px-4 text-base"
+        [class.opacity-60]="!onlySelected"
+        [attr.aria-pressed]="onlySelected"
+        (click)="onlySelected = !onlySelected"
       >
-        <li>{{ product.id }}</li>
-        <li>{{ product.name }}</li>
-        <li>
+        <i class="fa fa-filter ltr:mr-2 rtl:ml-2"></i>
+        <span translate>PURCHASING.FILTER</span>
+      </button>
+    </div>
+
+    <ul class="min-h-0 flex-1 overflow-y-auto">
+      <li
+        *ngFor="let product of visible"
+        class="text-primary flex items-center gap-3 border-b border-gray-200 px-1 py-2"
+      >
+        <span class="w-20 shrink-0 text-sm text-gray-500">{{ product.id }}</span>
+        <span class="min-w-0 flex-1 truncate">{{ product.name }}</span>
+        <span class="hidden text-sm text-gray-500 sm:inline">{{ product.price | number: "1.2-2" }}</span>
+        <button
+          type="button"
+          class="text-3xl disabled:cursor-not-allowed"
+          [disabled]="isOnOrder(product)"
+          [attr.aria-label]="product.name"
+          (click)="toggle(product)"
+        >
           <i
-            class="cursor-pointer text-3xl"
             [ngClass]="
-              product.isAdded
-                ? 'fa fa-check-circle text-teal'
-                : 'fa fa-plus-circle text-primary'
+              isOnOrder(product)
+                ? 'fa fa-check-circle text-gray-300'
+                : selected.has(product.id)
+                  ? 'fa fa-check-circle text-teal'
+                  : 'fa fa-plus-circle text-primary'
             "
-            (click)="addProduct(product)"
           ></i>
-        </li>
-      </ul>
+        </button>
+      </li>
+      <li *ngIf="!visible.length" class="py-6 text-center text-gray-500" translate>
+        PURCHASING.NO_MATCHES
+      </li>
+    </ul>
+
+    <div class="mt-4 flex items-center justify-between gap-3">
+      <span class="text-sm text-gray-500">{{ "PURCHASING.SELECTED_COUNT" | translate: { count: selected.size } }}</span>
+      <button type="button" class="btn-submit" [disabled]="!selected.size" (click)="done()">
+        <span translate>PURCHASING.ADD_SELECTED</span>
+      </button>
     </div>
   </div>
 </div>

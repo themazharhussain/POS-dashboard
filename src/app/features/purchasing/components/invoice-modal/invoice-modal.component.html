@@ -5,9 +5,16 @@
   (click)="handleClose()"
 >
   <div
-    class="modal-content animate-slide-up h-[100vh] max-h-[100vh] md:h-auto md:max-w-[600px]"
+    class="modal-content animate-slide-up h-[100dvh] max-h-[100dvh] overflow-y-auto md:h-auto md:max-h-[90vh] md:max-w-[600px]"
+    role="dialog"
+    aria-modal="true"
     (click)="$event.stopPropagation()"
   >
+    <div class="flex justify-end print:hidden">
+      <button type="button" class="text-xl text-gray-500 hover:text-gray-800" (click)="handleClose()" [attr.aria-label]="'COMMON.CLOSE' | translate">
+        <i class="fa fa-xmark"></i>
+      </button>
+    </div>
     <!-- Invoice Header Section -->
     <div class="my-3 rounded-xl bg-[#F2F5F9] p-5">
       <!-- Title and Invoice Number -->
@@ -15,7 +22,7 @@
         <h3 class="text-xl font-bold" translate>PURCHASING.INVOICE</h3>
         <p class="flex flex-col items-end">
           <span class="text-invoice1" translate>PURCHASING.INVOICE_NO</span>
-          <span class="font-bold">#03214</span>
+          <span class="font-bold">#{{ invoiceNo || "—" }}</span>
         </p>
       </div>
 
@@ -23,7 +30,7 @@
       <div class="grid grid-cols-2">
         <p class="flex flex-col gap-3">
           <span class="text-invoice1" translate>PURCHASING.BILLED_TO</span>
-          <span class="font-semi-bold">Supplier 1</span>
+          <span class="font-semi-bold">{{ supplierName }}</span>
           <span class="text-invoice2" translate>
             PURCHASING.ADDRESS_CONTACT
           </span>
@@ -31,11 +38,11 @@
 
         <p class="mt-6 flex flex-col items-end">
           <span class="text-invoice1" translate>PURCHASING.ISSUED_ON</span>
-          <span class="text-invoice2">December 7, 2022</span>
+          <span class="text-invoice2">{{ issuedOn ? (issuedOn | date: "mediumDate") : "—" }}</span>
           <span class="text-invoice1 mt-5" translate>
             PURCHASING.PAYMENT_DUE
           </span>
-          <span class="text-invoice2">December 7, 2022</span>
+          <span class="text-invoice2">{{ dueOn ? (dueOn | date: "mediumDate") : "—" }}</span>
         </p>
       </div>
     </div>
@@ -67,11 +74,11 @@
     </div>
 
     <!-- Total Section -->
-    <div class="mx-2 my-5 flex items-center justify-between">
-      <div class="divider flex-grow opacity-40"></div>
+    <div class="mx-2 my-5 flex items-center justify-between gap-3">
+      <div class="divider hidden flex-grow opacity-40 sm:block"></div>
 
       <div
-        class="flex-box-row-between gap-10 overflow-hidden rounded-xl bg-[#F2F5F9] px-4 py-3"
+        class="flex-box-row-between w-full gap-6 overflow-hidden sm:w-auto rounded-xl bg-[#F2F5F9] px-4 py-3"
       >
         <div>
           <span class="text-invoice1" translate>PURCHASING.TOTAL</span>
@@ -83,13 +90,13 @@
             )
           </span>
         </div>
-        <span class="text-base font-bold">19,000.00</span>
+        <span class="text-base font-bold">{{ total | number: "1.2-2" }}</span>
       </div>
     </div>
 
     <!-- Logo -->
     <div class="mb-3">
-      <img src="images/logo-invoice.svg" class="h-15 w-15" />
+      <img src="images/logo-invoice.svg" class="h-15 w-15" alt="NASPOS" />
     </div>
 
     <!-- Footer Info -->
@@ -120,13 +127,13 @@
     </div>
 
     <!-- Buttons -->
-    <div class="mt-10 mb-3 flex flex-wrap justify-end gap-2">
-      <button class="btn-submit text-sm">
-        <i class="fa fa-download mr-2"></i>
+    <div class="mt-10 mb-3 flex flex-wrap justify-end gap-2 print:hidden">
+      <button type="button" class="btn-submit text-sm" (click)="saveToDevice()">
+        <i class="fa fa-download ltr:mr-2 rtl:ml-2"></i>
         <span translate>PURCHASING.SAVE_TO_DEVICE</span>
       </button>
-      <button class="btn-submit text-sm">
-        <i class="fa fa-print mr-2"></i>
+      <button type="button" class="btn-submit text-sm" (click)="print()">
+        <i class="fa fa-print ltr:mr-2 rtl:ml-2"></i>
         <span translate>PURCHASING.PRINT_INVOICE</span>
       </button>
     </div>

@@ -1,20 +1,32 @@
-<!-- Layout Wrapper -->
-<div class="flex h-screen bg-white">
-  <!-- Sidebar -->
-  <div class="bg-primary w-72">
-    <app-sidebar></app-sidebar>
+<div class="flex h-dvh overflow-hidden bg-white">
+  <!-- Backdrop for the mobile drawer -->
+  @if (sidebarOpen()) {
+    <div
+      class="fixed inset-0 z-40 bg-black/40 lg:hidden"
+      aria-hidden="true"
+      (click)="closeSidebar()"
+    ></div>
+  }
+
+  <!-- Sidebar: a drawer below lg, a fixed column from lg up -->
+  <div
+    id="app-sidebar"
+    class="bg-primary fixed inset-y-0 z-50 w-72 max-w-[85vw] shrink-0 overflow-y-auto transition-transform duration-300 ease-out ltr:left-0 rtl:right-0 lg:static lg:z-auto lg:max-w-none lg:translate-x-0 lg:ltr:translate-x-0 lg:rtl:translate-x-0"
+    [ngClass]="sidebarOpen() ? 'translate-x-0' : 'ltr:-translate-x-full rtl:translate-x-full'"
+  >
+    <app-sidebar (closed)="closeSidebar()"></app-sidebar>
   </div>
 
-  <!-- Right Section (Header + Content) -->
-  <div class="flex flex-1 flex-col">
-    <!-- Header -->
-    <div class="container h-auto">
-      <app-header></app-header>
-    </div>
+  <!-- Right section: header and scrollable content -->
+  <div class="flex min-w-0 flex-1 flex-col">
+    <app-header
+      class="shrink-0"
+      [sidebarOpen]="sidebarOpen()"
+      (menuToggle)="toggleSidebar()"
+    ></app-header>
 
-    <!-- Main Content -->
-    <div class="w-full flex-1 overflow-y-auto">
+    <main id="main-content" class="min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
       <router-outlet></router-outlet>
-    </div>
+    </main>
   </div>
 </div>

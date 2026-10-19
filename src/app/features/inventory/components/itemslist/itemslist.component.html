@@ -68,9 +68,12 @@
             <div class="form-group">
               <label translate>INVENTORY.ITEM_TYPE</label>
               <select class="input general-input">
-                <option value="Inventory" selected>
+                <option value="" selected>
                   {{ "INVENTORY.ITEM_TYPE" | translate }}
                 </option>
+                <option value="Inventory item">Inventory item</option>
+                <option value="Non-inventory item">Non-inventory item</option>
+                <option value="Service">Service</option>
               </select>
             </div>
           </div>
@@ -105,6 +108,11 @@
                 <option value="arizona" selected>
                   {{ "INVENTORY.CHOOSE" | translate }}
                 </option>
+                <option value="Beverages">Beverages</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Household">Household</option>
               </select>
             </div>
           </div>
@@ -204,9 +212,13 @@
             <div class="form-group">
               <label translate>INVENTORY.VAT_GROUP</label>
               <select class="input general-input">
-                <option value="Inventory" selected>
-                  {{ "INVENTORY.ITEM_TYPE" | translate }}
+                <option value="" selected>
+                  {{ "INVENTORY.CHOOSE" | translate }}
                 </option>
+                <option value="VAT 15%">VAT 15%</option>
+                <option value="VAT 5%">VAT 5%</option>
+                <option value="Zero-rated 0%">Zero-rated 0%</option>
+                <option value="Exempt">Exempt</option>
               </select>
             </div>
             <div class="form-group flex gap-3">
@@ -366,7 +378,10 @@
             <div class="form-group">
               <label translate>INVENTORY.LAST_PURCHASE_CURRENCY</label>
               <select class="input general-input">
-                <option value="Inventory" selected>SAR</option>
+                <option value="SAR" selected>SAR</option>
+                <option value="USD">USD</option>
+                <option value="AED">AED</option>
+                <option value="EUR">EUR</option>
               </select>
             </div>
             <div class="flex justify-between">
@@ -398,9 +413,12 @@
             <div>
               <label translate>INVENTORY.SALE_PRICE_TYPE</label>
               <select class="input general-input">
-                <option value="Inventory" selected>
+                <option value="" selected>
                   {{ "INVENTORY.CHOOSE" | translate }}
                 </option>
+                <option value="Fixed price">Fixed price</option>
+                <option value="Cost plus margin">Cost plus margin</option>
+                <option value="Price list">Price list</option>
               </select>
             </div>
             <div>
@@ -415,17 +433,23 @@
             <div>
               <label translate>INVENTORY.SALE_PRICE_TYPE</label>
               <select class="input general-input">
-                <option value="Inventory" selected>
+                <option value="" selected>
                   {{ "INVENTORY.CHOOSE" | translate }}
                 </option>
+                <option value="Fixed price">Fixed price</option>
+                <option value="Cost plus margin">Cost plus margin</option>
+                <option value="Price list">Price list</option>
               </select>
             </div>
             <div>
               <label translate>INVENTORY.SALE_PRICE_TYPE</label>
               <select class="input general-input">
-                <option value="Inventory" selected>
+                <option value="" selected>
                   {{ "INVENTORY.CHOOSE" | translate }}
                 </option>
+                <option value="Fixed price">Fixed price</option>
+                <option value="Cost plus margin">Cost plus margin</option>
+                <option value="Price list">Price list</option>
               </select>
             </div>
           </div>

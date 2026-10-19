@@ -7,7 +7,7 @@
       <h2 class="mb-3">
         <span translate>STORES_LOCATIONS.STORES_LOCATION</span>
       </h2>
-      <button (click)="addStore()" class="btn-add md:mr-2" role="button">
+      <button type="button" (click)="addStore()" class="btn-add ltr:md:mr-2 rtl:md:ml-2">
         <i class="fa fa-plus-circle plus-icon"></i>
         <span translate>STORES_LOCATIONS.ADD_STORE</span>
       </button>
@@ -63,7 +63,7 @@
 
       <!-- Right: Store Form -->
       <div class="dashboard-card custom-shadow rounded-2xl p-4">
-        <div role="tablist" class="tabs-container flex-wrap">
+        <div role="tablist" class="tabs-container">
           <button
             *ngFor="let tab of tabs"
             (click)="setFormActiveTab(tab)"
@@ -90,8 +90,9 @@
                   </label>
                   <input
                     class="input general-input"
-                    type="number"
-                    value="101"
+                    type="text"
+                    name="storeNo"
+                    [(ngModel)]="selectedStore.storeNo"
                     required
                   />
                 </div>
@@ -102,7 +103,8 @@
                   <input
                     class="input general-input"
                     type="text"
-                    value="TechMart Superstore"
+                    name="storeName"
+                    [(ngModel)]="selectedStore.storeName"
                     required
                   />
                 </div>
@@ -116,7 +118,8 @@
                   <input
                     class="input general-input"
                     type="text"
-                    value="Downtown Plaza"
+                    name="location"
+                    [(ngModel)]="selectedStore.location"
                   />
                 </div>
                 <div class="form-group">
@@ -136,8 +139,8 @@
                   <label class="block">
                     <span translate>STORES_LOCATIONS.STATE</span>
                   </label>
-                  <select class="input general-input">
-                    <option value="arizona" selected>Arizona</option>
+                  <select class="input general-input" name="region" [(ngModel)]="region">
+                    <option *ngFor="let r of regions" [value]="r">{{ r }}</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -275,7 +278,7 @@
           <!-- Employees Tab -->
           <div *ngIf="activeTab === 'Employees'">
             <div *ngIf="!showAddEmployeeForm" class="my-4 md:float-end">
-              <button (click)="onAddEmployeeClick()" class="btn-add" role="tab">
+              <button type="button" (click)="onAddEmployeeClick()" class="btn-add">
                 <i class="fa fa-plus-circle plus-icon"></i>
                 <span translate>STORES_LOCATIONS.ADD_EMPLOYEE</span>
               </button>
@@ -301,7 +304,7 @@
             </div>
 
             <div *ngIf="showAddEmployeeForm">
-              <form class="mb-2 flex flex-col justify-between md:min-h-screen">
+              <form class="mb-2 flex flex-col justify-between md:min-h-screen" (ngSubmit)="saveEmployee()">
                 <div>
                   <div class="general-row">
                     <div class="form-group">
@@ -444,6 +447,7 @@
                   <button
                     class="btn-submit border-primary text-primary border bg-white"
                     type="button"
+                    (click)="onAddEmployeeClick()"
                   >
                     <span translate>STORES_LOCATIONS.CANCEL</span>
                   </button>
@@ -458,7 +462,7 @@
           <!-- Cash Counters Tab -->
           <div *ngIf="activeTab === 'Cash Counters'">
             <div *ngIf="!showCashForm" class="my-4 md:float-end">
-              <button (click)="onAddCashClick()" class="btn-add" role="button">
+              <button type="button" (click)="onAddCashClick()" class="btn-add">
                 <i class="fa fa-plus-circle plus-icon"></i>
                 <span translate>STORES_LOCATIONS.ADD_CASH_COUNTER</span>
               </button>
@@ -491,7 +495,7 @@
             </div>
 
             <div *ngIf="showCashForm">
-              <form class="mb-2 flex flex-col justify-between md:min-h-screen">
+              <form class="mb-2 flex flex-col justify-between md:min-h-screen" (ngSubmit)="saveCashCounter()">
                 <div class="mb-30 md:mb-2">
                   <div class="general-row">
                     <div class="form-group">
@@ -529,6 +533,9 @@
                         class="input text-slate-gray border-white-light"
                       >
                         <option value="">{{ "SELECT" | translate }}</option>
+                        <option value="Morning Shift (8am–4pm)">Morning Shift (8am–4pm)</option>
+                        <option value="Evening Shift (4pm–12am)">Evening Shift (4pm–12am)</option>
+                        <option value="Midnight Shift (12am–8am)">Midnight Shift (12am–8am)</option>
                       </select>
                     </div>
                     <div class="form-group">
@@ -541,6 +548,10 @@
                         class="input text-slate-gray border-white-light"
                       >
                         <option value="">{{ "SELECT" | translate }}</option>
+                        <option value="Aamir">Aamir</option>
+                        <option value="Kashif">Kashif</option>
+                        <option value="Sara">Sara</option>
+                        <option value="Ahmed">Ahmed</option>
                       </select>
                     </div>
                   </div>
@@ -550,6 +561,7 @@
                   <button
                     class="btn-submit border-primary text-primary border bg-white"
                     type="button"
+                    (click)="onAddCashClick()"
                   >
                     <span translate>STORES_LOCATIONS.CANCEL</span>
                   </button>
@@ -564,7 +576,7 @@
           <!-- Shifts Tab -->
           <div *ngIf="activeTab === 'Shifts'">
             <div *ngIf="!showShiftForm" class="my-4 md:float-end">
-              <button (click)="onAddShiftClick()" class="btn-add" role="button">
+              <button type="button" (click)="onAddShiftClick()" class="btn-add">
                 <i class="fa fa-plus-circle plus-icon"></i>
                 <span translate>STORES_LOCATIONS.ADD_SHIFT</span>
               </button>
@@ -592,7 +604,7 @@
             </div>
 
             <div *ngIf="showShiftForm">
-              <form class="mb-2 flex flex-col justify-between md:min-h-screen">
+              <form class="mb-2 flex flex-col justify-between md:min-h-screen" (ngSubmit)="saveShift()">
                 <div class="mb-30 md:mb-2">
                   <div class="general-row">
                     <div class="form-group">
@@ -649,6 +661,7 @@
                   <button
                     class="btn-submit border-primary text-primary border bg-white"
                     type="button"
+                    (click)="onAddShiftClick()"
                   >
                     <span translate>STORES_LOCATIONS.CANCEL</span>
                   </button>

@@ -1,15 +1,19 @@
 <div
   *ngIf="isOpen"
-  class="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-black/20"
+  class="fixed inset-0 z-[60] flex items-center justify-center overflow-auto bg-black/40 p-0 md:p-4"
+  (click)="handleClose()"
 >
   <div
-    class="relative h-[99%] w-full overflow-auto rounded-lg bg-white px-5 py-3 shadow-lg md:h-auto md:max-w-[550px]"
+    class="relative h-full w-full overflow-auto bg-white px-5 py-3 shadow-lg md:h-auto md:max-h-[90vh] md:max-w-[550px] md:rounded-lg"
+    role="dialog"
+    aria-modal="true"
+    (click)="$event.stopPropagation()"
   >
     <!-- Header -->
     <div class="flex-box-row-between my-3">
       <h3 class="text-xl font-semibold" translate>PROMOTIONS.ADD_ITEM</h3>
-      <button (click)="handleClose()">
-        <i class="fa fa-times-circle text-2xl text-black"></i>
+      <button type="button" (click)="handleClose()" aria-label="Close">
+        <i class="fa fa-times-circle text-2xl text-black" aria-hidden="true"></i>
       </button>
     </div>
 

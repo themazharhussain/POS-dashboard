@@ -15,14 +15,16 @@ export class AddModalComponent {
   @Input() product: any = null;
 
   @Output() close = new EventEmitter<void>();
-  @Output() submit = new EventEmitter<any>();
+  /** Not called `submit`: that name collides with the native submit event bubbling from the form. */
+  @Output() confirmed = new EventEmitter<{ product: any; discount: string }>();
 
   formData = {
     discount: ''
   };
 
   handleSubmit() {
-    this.submit.emit({ product: this.product, discount: this.formData.discount });
+    this.confirmed.emit({ product: this.product, discount: this.formData.discount });
+    this.formData = { discount: '' };
     this.handleClose();
   }
 

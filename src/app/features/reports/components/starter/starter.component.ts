@@ -1,7 +1,8 @@
 import { CommonModule } from "@angular/common";
 import { Component } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { TranslateModule } from "@ngx-translate/core";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { ToastyService } from "../../../../core/services/toasty.service";
 import { CheckIconComponent } from "../../../../shared/icons/check.component";
 
 @Component({
@@ -10,6 +11,11 @@ import { CheckIconComponent } from "../../../../shared/icons/check.component";
   templateUrl: "./starter.component.html",
 })
 export class StarterComponent {
+  constructor(
+    private toasty: ToastyService,
+    private translate: TranslateService,
+  ) {}
+
   public tabs: string[] = ["Customers", "Items", "Sales Employees"];
   public activeTab: string = this.tabs[0];
   public activeIndex: number = 0;
@@ -32,6 +38,7 @@ export class StarterComponent {
   }
   finish() {
     if (this.activeIndex === this.tabs.length - 1) {
+      this.toasty.success(this.translate.instant("REPORTS_PAGE.GENERATED"));
       this.activeIndex = 0;
       this.activeTab = this.tabs[this.activeIndex];
     }

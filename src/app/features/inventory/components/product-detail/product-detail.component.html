@@ -1,16 +1,17 @@
 <section>
+  <ng-container *ngIf="product; else notFound">
   <div class="container px-3 py-1">
     <!-- Page Title and Back Button -->
     <div class="flex flex-col md:flex-row md:justify-between">
       <div class="mb-3 flex items-center gap-3">
         <div>
-          <button (click)="goBack()">
+          <button type="button" (click)="goBack()" [attr.aria-label]="'COMMON.GO_BACK' | translate">
             <i class="fa fa-circle-chevron-left btn-back"></i>
           </button>
         </div>
         <h2 translate>INVENTORY.ITEM_DETAILS</h2>
       </div>
-      <button class="btn-submit" translate>INVENTORY.SUBMIT</button>
+      <button type="button" class="btn-submit" (click)="submit()" translate>INVENTORY.SUBMIT</button>
     </div>
 
     <!-- Image Upload -->
@@ -74,6 +75,10 @@
           <label translate>INVENTORY.VAT_GROUP</label>
           <select class="input general-input">
             <option value="" selected>15%</option>
+            <option value="VAT 15%">VAT 15%</option>
+            <option value="VAT 5%">VAT 5%</option>
+            <option value="Zero-rated 0%">Zero-rated 0%</option>
+            <option value="Exempt">Exempt</option>
           </select>
         </div>
       </div>
@@ -112,6 +117,9 @@
               <label translate>INVENTORY.ITEM_TYPE</label>
               <select class="input general-input">
                 <option selected translate>INVENTORY.CHOOSE</option>
+                <option value="Inventory item">Inventory item</option>
+                <option value="Non-inventory item">Non-inventory item</option>
+                <option value="Service">Service</option>
               </select>
             </div>
           </div>
@@ -136,6 +144,11 @@
               <label translate>INVENTORY.CATEGORY_GROUP</label>
               <select class="input general-input">
                 <option selected translate>INVENTORY.SELECT_GROUP</option>
+                <option value="Beverages">Beverages</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Household">Household</option>
               </select>
             </div>
           </div>
@@ -195,7 +208,11 @@
             <div class="form-group">
               <label translate>INVENTORY.VAT_GROUP</label>
               <select class="input general-input">
-                <option selected>Inventory</option>
+                <option value="" selected translate>INVENTORY.CHOOSE</option>
+                <option value="VAT 15%">VAT 15%</option>
+                <option value="VAT 5%">VAT 5%</option>
+                <option value="Zero-rated 0%">Zero-rated 0%</option>
+                <option value="Exempt">Exempt</option>
               </select>
             </div>
             <div class="form-group flex gap-3">
@@ -313,6 +330,9 @@
               <label translate>INVENTORY.LAST_PURCHASE_CURRENCY</label>
               <select class="input general-input">
                 <option selected>SAR</option>
+                <option value="USD">USD</option>
+                <option value="AED">AED</option>
+                <option value="EUR">EUR</option>
               </select>
             </div>
             <div class="flex justify-between">
@@ -345,6 +365,9 @@
               <label translate>INVENTORY.SALE_PRICE_TYPE</label>
               <select class="input general-input">
                 <option selected translate>INVENTORY.CHOOSE</option>
+                <option value="Fixed price">Fixed price</option>
+                <option value="Cost plus margin">Cost plus margin</option>
+                <option value="Price list">Price list</option>
               </select>
             </div>
             <div>
@@ -359,12 +382,18 @@
               <label translate>INVENTORY.SALE_PRICE_TYPE</label>
               <select class="input general-input">
                 <option selected translate>INVENTORY.CHOOSE</option>
+                <option value="Fixed price">Fixed price</option>
+                <option value="Cost plus margin">Cost plus margin</option>
+                <option value="Price list">Price list</option>
               </select>
             </div>
             <div>
               <label translate>INVENTORY.SALE_PRICE_TYPE</label>
               <select class="input general-input">
                 <option selected translate>INVENTORY.CHOOSE</option>
+                <option value="Fixed price">Fixed price</option>
+                <option value="Cost plus margin">Cost plus margin</option>
+                <option value="Price list">Price list</option>
               </select>
             </div>
           </div>
@@ -372,4 +401,13 @@
       </div>
     </div>
   </div>
+  </ng-container>
+  <ng-template #notFound>
+    <div class="flex-box-col gap-3 px-6 py-24 text-center">
+      <i class="fas fa-search text-primary/40 text-5xl" aria-hidden="true"></i>
+      <h2>{{ "COMMON.NOT_FOUND_TITLE" | translate }}</h2>
+      <p class="text-secondary-normal">{{ "COMMON.NOT_FOUND_TEXT" | translate }}</p>
+      <button type="button" class="btn-submit mt-2" (click)="goBack()">{{ "COMMON.GO_BACK" | translate }}</button>
+    </div>
+  </ng-template>
 </section>

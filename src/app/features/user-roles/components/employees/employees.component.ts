@@ -1,7 +1,8 @@
 import { CommonModule } from "@angular/common";
 import { Component } from "@angular/core";
 import { CreateEmployeeModalComponent } from "../../../../shared/create-employee-modal/create-employee-modal.component";
-import { TranslateModule } from "@ngx-translate/core";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { ToastyService } from "../../../../core/services/toasty.service";
 
 @Component({
   selector: "employees",
@@ -9,6 +10,11 @@ import { TranslateModule } from "@ngx-translate/core";
   templateUrl: "./employees.component.html",
 })
 export class EmployeesComponent {
+  constructor(
+    private toasty: ToastyService,
+    private translate: TranslateService,
+  ) {}
+
   tableData = [
     { id: "001", name: "Amir Syafiq", role: "Cashier", counterId: "1001" },
     { id: "002", name: "Ayesha Khan", role: "Supervisor", counterId: "1002" },
@@ -31,9 +37,7 @@ export class EmployeesComponent {
   confirmCreateEmployee(confirmed: boolean) {
     this.showModal = false;
     if (confirmed) {
-      console.log("Employee is added");
-    } else {
-      console.log("Cancelled");
+      this.toasty.success(this.translate.instant("STORES_LOCATIONS.EMPLOYEE_SAVED"));
     }
   }
 }

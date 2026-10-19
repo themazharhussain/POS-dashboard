@@ -97,6 +97,11 @@ export class UserListComponent {
     this.selectedUser = user;
   }
 
+  deleteUser(user: any) {
+    this.users = this.users.filter((u) => u !== user);
+    this.selectedUser = this.users[0];
+  }
+
   navigateToAddUser() {
     this.router.navigate(["/users/create"]);
   }

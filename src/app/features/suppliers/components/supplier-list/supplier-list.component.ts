@@ -1,8 +1,9 @@
 import { CommonModule } from "@angular/common";
 import { Component } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { Router, RouterModule } from "@angular/router";
-import { TranslateModule } from "@ngx-translate/core";
+import { Router } from "@angular/router";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { ToastyService } from "../../../../core/services/toasty.service";
 
 @Component({
   selector: "app-supplier-list",
@@ -79,7 +80,48 @@ public contacts = [
 ];
 
 
-  constructor(private router: Router) {}
+  public editing = false;
+  public draft: any = {};
+
+  constructor(
+    private router: Router,
+    private toasty: ToastyService,
+    private translate: TranslateService,
+  ) {}
+
+  private withDefaults(s: any) {
+    const slug = `${s.name}.${s.surName}`.toLowerCase();
+    return {
+      phone: `+966 5${s.id.slice(0, 2)} ${s.id.slice(2, 5)} ${s.id.slice(5, 8)}`,
+      email: `${slug}@example.com`,
+      address: "King Fahd Road, Riyadh",
+      ...s,
+    };
+  }
+
+  startEdit() {
+    this.editing = true;
+  }
+
+  cancelEdit() {
+    this.editing = false;
+    this.draft = this.withDefaults(this.selectedPurchasing);
+  }
+
+  saveEdit() {
+    if (!this.editing) return;
+    Object.assign(this.selectedPurchasing, this.draft);
+    this.editing = false;
+    this.toasty.success(this.translate.instant("SUPPLIERS.SUPPLIER_UPDATED", { name: this.draft.name }));
+  }
+
+  deleteSelected() {
+    const s = this.selectedPurchasing;
+    if (!s || !confirm(this.translate.instant("COMMON.CONFIRM_DELETE", { name: `${s.name} ${s.surName}` }))) return;
+    this.suppliers = this.suppliers.filter((x) => x !== s);
+    this.toasty.success(this.translate.instant("COMMON.DELETED"));
+    if (this.suppliers.length) this.selectPurchasing(this.suppliers[0]);
+  }
   setActiveTab(tab: string) {
     this.activeTab = tab;
   }
@@ -91,6 +133,8 @@ public contacts = [
 
   selectPurchasing(purchasing: any) {
     this.selectedPurchasing = purchasing;
+    this.editing = false;
+    this.draft = this.withDefaults(purchasing);
     this.filteredInvoices = this.contacts.filter(
       (invoice) => invoice.contractId === purchasing.id
     );

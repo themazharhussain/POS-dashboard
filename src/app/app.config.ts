@@ -6,7 +6,7 @@ import {
 import { provideAnimations } from "@angular/platform-browser/animations";
 import { provideToastr } from "ngx-toastr";
 import { provideRouter } from "@angular/router";
-import { provideHttpClient, HTTP_INTERCEPTORS } from "@angular/common/http";
+import { provideHttpClient, withInterceptorsFromDi, HTTP_INTERCEPTORS } from "@angular/common/http";
 import { routes } from "./app.routes";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { HttpClient } from "@angular/common/http";
@@ -24,7 +24,7 @@ export const appConfig: ApplicationConfig = {
       preventDuplicates: true,
       closeButton:true,
     }),
-    provideHttpClient(),
+    provideHttpClient(withInterceptorsFromDi()),
     provideRouter(routes),
     {
       provide: HTTP_INTERCEPTORS,

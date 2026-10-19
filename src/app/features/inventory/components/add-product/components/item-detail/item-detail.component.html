@@ -1,4 +1,4 @@
-<form class="flex-grow">
+<div class="flex-grow">
   <div class="form-row">
     <div class="form-group">
       <label translate>INVENTORY.ITEM_NAME</label>
@@ -13,6 +13,9 @@
       <label class="block" translate>INVENTORY.ITEM_TYPE</label>
       <select class="input border-white-light">
         <option value="">{{ "INVENTORY.SELECT_ITEM_TYPE" | translate }}</option>
+        <option value="Inventory item">Inventory item</option>
+        <option value="Non-inventory item">Non-inventory item</option>
+        <option value="Service">Service</option>
       </select>
     </div>
     <div class="form-group">
@@ -32,7 +35,12 @@
     <div class="form-group">
       <label class="block" translate>INVENTORY.CATEGORY_GROUP</label>
       <select class="input border-white-light">
-        <option value="">{{ "INVENTORY.SELECT_ITEM_TYPE" | translate }}</option>
+        <option value="">{{ "INVENTORY.SELECT_GROUP" | translate }}</option>
+        <option value="Beverages">Beverages</option>
+        <option value="Snacks">Snacks</option>
+        <option value="Dairy">Dairy</option>
+        <option value="Groceries">Groceries</option>
+        <option value="Household">Household</option>
       </select>
     </div>
     <div class="form-group">
@@ -111,16 +119,4 @@
       </div>
     </div>
   </div>
-
-  <div class="absolute right-0 bottom-10 left-0 hidden justify-center md:flex">
-    <button type="submit" class="btn-primary h-12 md:w-30" translate>
-      INVENTORY.SUBMIT
-    </button>
-  </div>
-
-  <div class="mt-5 flex justify-center md:hidden">
-    <button type="submit" class="btn-primary h-12 md:w-30" translate>
-      INVENTORY.SUBMIT
-    </button>
-  </div>
-</form>
+</div>

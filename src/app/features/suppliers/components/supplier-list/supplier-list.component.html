@@ -3,7 +3,7 @@
     <div class="flex-responsive mb-3">
       <h2 class="mb-3" translate>SUPPLIERS.TITLE</h2>
       <div class="text-lg text-white md:px-3">
-        <button (click)="addNewSupplier()" class="btn-add" role="tab">
+        <button type="button" (click)="addNewSupplier()" class="btn-add">
           <i class="fa fa-plus-circle plus-icon"></i>
           <span translate>SUPPLIERS.ADD_NEW_SUPPLIER</span>
         </button>
@@ -11,10 +11,10 @@
     </div>
 
     <div
-      class="custom-shadow border-gray/10 mb-7 grid min-h-screen grid-cols-1 gap-10 rounded-xl border-1 px-6 py-4 md:grid-cols-5"
+      class="custom-shadow border-gray/10 mb-7 grid grid-cols-1 gap-6 rounded-xl border-1 px-3 py-4 md:px-6 lg:min-h-screen lg:grid-cols-5"
     >
       <!-- Left Table -->
-      <div class="dashboard-card border-0 bg-white shadow-none md:col-span-2">
+      <div class="dashboard-card border-0 bg-white shadow-none lg:col-span-2">
         <div class="overflow-x-auto">
           <table class="data-table">
             <thead>
@@ -31,9 +31,9 @@
                 [class.selected-row]="selectedPurchasing === supplier"
                 [class.hoverable-row]="selectedPurchasing !== supplier"
               >
-                <td class="rounded-l-lg">{{ supplier.id }}</td>
+                <td class="rounded-s-lg">{{ supplier.id }}</td>
                 <td>{{ supplier.name }}</td>
-                <td class="rounded-r-lg">{{ supplier.surName }}</td>
+                <td class="rounded-e-lg">{{ supplier.surName }}</td>
               </tr>
             </tbody>
           </table>
@@ -42,7 +42,7 @@
 
       <!-- Right Section with Tabs -->
       <div
-        class="dashboard-card custom-shadow bg-white-snow relative mx-auto h-auto w-full rounded-xl md:col-span-3"
+        class="dashboard-card custom-shadow bg-white-snow relative mx-auto h-auto w-full rounded-xl lg:col-span-3"
       >
         <div class="tabs-container mt-2" role="tablist">
           <button
@@ -65,15 +65,17 @@
             class="flex min-h-screen flex-col justify-between"
           >
             <form
+              (ngSubmit)="saveEdit()"
               class="supplier-form-wrapper grid grid-cols-1 gap-2 md:grid-cols-4 md:grid-rows-2"
             >
               <div class="form-group">
                 <label translate>SUPPLIERS.ID_NUMBER</label>
                 <input
                   class="input input-plain"
-                  type="number"
-                  value="101"
-                  required
+                  type="text"
+                  name="id"
+                  [(ngModel)]="draft.id"
+                  readonly
                 />
               </div>
               <div class="form-group">
@@ -81,8 +83,9 @@
                 <input
                   class="input input-plain"
                   type="text"
-                  value="TechMart Superstore"
-                  required
+                  name="name"
+                  [(ngModel)]="draft.name"
+                  [readonly]="!editing"
                 />
               </div>
               <div class="form-group">
@@ -90,8 +93,9 @@
                 <input
                   class="input input-plain"
                   type="text"
-                  value="Shaiq"
-                  required
+                  name="surName"
+                  [(ngModel)]="draft.surName"
+                  [readonly]="!editing"
                 />
               </div>
               <div class="form-group">
@@ -99,8 +103,9 @@
                 <input
                   class="input input-plain"
                   type="tel"
-                  value="+92 300 1234567"
-                  required
+                  name="phone"
+                  [(ngModel)]="draft.phone"
+                  [readonly]="!editing"
                 />
               </div>
               <div class="form-group">
@@ -108,8 +113,9 @@
                 <input
                   class="input input-plain"
                   type="email"
-                  value="techmart@example.com"
-                  required
+                  name="email"
+                  [(ngModel)]="draft.email"
+                  [readonly]="!editing"
                 />
               </div>
               <div class="form-group md:col-span-2">
@@ -117,21 +123,34 @@
                 <input
                   class="input input-plain"
                   type="text"
-                  value="123 Market Road, Lahore"
-                  required
+                  name="address"
+                  [(ngModel)]="draft.address"
+                  [readonly]="!editing"
                 />
               </div>
             </form>
 
-            <div class="btn-action-wrapper mr-5 mb-10">
-              <button class="btn-base btn-red">
-                <i class="fa fa-trash text-3xl"></i>
-                <span translate>SUPPLIERS.DELETE_USER</span>
-              </button>
-              <button class="btn-base bg-primary">
-                <i class="fa fa-edit text-3xl"></i>
-                <span translate>SUPPLIERS.EDIT_USER_DETAIL</span>
-              </button>
+            <div class="btn-action-wrapper mb-10 ltr:mr-5 rtl:ml-5">
+              <ng-container *ngIf="!editing; else editActions">
+                <button type="button" class="btn-base btn-red" (click)="deleteSelected()">
+                  <i class="fa fa-trash text-3xl"></i>
+                  <span translate>SUPPLIERS.DELETE_USER</span>
+                </button>
+                <button type="button" class="btn-base bg-primary" (click)="startEdit()">
+                  <i class="fa fa-edit text-3xl"></i>
+                  <span translate>SUPPLIERS.EDIT_USER_DETAIL</span>
+                </button>
+              </ng-container>
+              <ng-template #editActions>
+                <button type="button" class="btn-base bg-gray-500" (click)="cancelEdit()">
+                  <i class="fa fa-xmark text-3xl"></i>
+                  <span translate>STORES_LOCATIONS.CANCEL</span>
+                </button>
+                <button type="button" class="btn-base bg-primary" (click)="saveEdit()">
+                  <i class="fa fa-floppy-disk text-3xl"></i>
+                  <span translate>COMMON.SAVE</span>
+                </button>
+              </ng-template>
             </div>
           </div>
 

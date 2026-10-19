@@ -1,46 +1,168 @@
-<section class="min-h-screen">
-  <div class="container px-3 py-1">
-    <!-- Page Title -->
-    <div class="mb-3 flex items-center gap-3">
-      <h2 translate>Settings</h2>
+<section class="animate-fade-in px-3 py-3 sm:px-4 lg:px-6">
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <h2>{{ "SETTINGS_PAGE.TITLE" | translate }}</h2>
+    <div class="flex w-full gap-2 sm:w-auto">
+      <button type="button" class="btn-tab btn-tab-not-active flex-1 sm:flex-none" (click)="reset()">
+        {{ "SETTINGS_PAGE.RESET" | translate }}
+      </button>
+      <button type="button" class="btn-submit flex-1 sm:flex-none" (click)="save()">
+        <i class="fas fa-save me-2" aria-hidden="true"></i>{{ "SETTINGS_PAGE.SAVE" | translate }}
+      </button>
+    </div>
+  </div>
+
+  <div class="tabs-container" role="tablist">
+    <button
+      *ngFor="let tab of tabs"
+      type="button"
+      role="tab"
+      [attr.aria-selected]="activeTab === tab.id"
+      (click)="setActiveTab(tab.id)"
+      class="btn-tab gap-2"
+      [ngClass]="activeTab === tab.id ? 'btn-tab-active' : 'btn-tab-not-active'"
+    >
+      <i [ngClass]="tab.icon" aria-hidden="true"></i>
+      {{ tab.label | translate }}
+    </button>
+  </div>
+
+  <form class="dashboard-card custom-shadow mt-4 p-4 sm:p-6" (ngSubmit)="save()">
+    <!-- General -->
+    <div *ngIf="activeTab === 'general'" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.BUSINESS_NAME" | translate }}
+        <input class="modal-input" name="businessName" [(ngModel)]="settings.businessName" />
+      </label>
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.CURRENCY" | translate }}
+        <select class="modal-input" name="currency" [(ngModel)]="settings.currency">
+          <option *ngFor="let c of currencies" [value]="c">{{ c }}</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.TIMEZONE" | translate }}
+        <select class="modal-input" name="timezone" [(ngModel)]="settings.timezone">
+          <option *ngFor="let t of timezones" [value]="t">{{ t }}</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.DATE_FORMAT" | translate }}
+        <select class="modal-input" name="dateFormat" [(ngModel)]="settings.dateFormat">
+          <option *ngFor="let d of dateFormats" [value]="d">{{ d }}</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.LANGUAGE" | translate }}
+        <select class="modal-input" name="language" [(ngModel)]="settings.language">
+          <option value="en">{{ "HEADER.ENGLISH" | translate }}</option>
+          <option value="ar">{{ "HEADER.ARABIC" | translate }}</option>
+        </select>
+      </label>
     </div>
 
-    <!-- Tabs -->
-    <div class="flex-responsive w-full">
-      <div class="tabs-container" role="tablist">
-        <button
-          *ngFor="let tab of tabs; let i = index"
-          (click)="setActiveTab(tab)"
-          class="btn-tab"
-          [ngClass]="[
-            activeTab === tab ? 'btn-tab-active' : 'btn-tab-not-active',
-          ]"
-        >
-          {{ tab }}
+    <!-- Store -->
+    <div *ngIf="activeTab === 'store'" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.DEFAULT_STORE" | translate }}
+        <select class="modal-input" name="defaultStore" [(ngModel)]="settings.defaultStore">
+          <option *ngFor="let s of stores" [value]="s.id">{{ s.id }} · {{ s.name }}</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.VAT_RATE" | translate }}
+        <input class="modal-input" type="number" min="0" max="100" name="vatRate" [(ngModel)]="settings.vatRate" />
+      </label>
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.OPENING_TIME" | translate }}
+        <input class="modal-input" type="time" name="openingTime" [(ngModel)]="settings.openingTime" />
+      </label>
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.CLOSING_TIME" | translate }}
+        <input class="modal-input" type="time" name="closingTime" [(ngModel)]="settings.closingTime" />
+      </label>
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.LOW_STOCK" | translate }}
+        <input class="modal-input" type="number" min="0" name="lowStock" [(ngModel)]="settings.lowStock" />
+      </label>
+      <label class="checkbox-wrapper self-end py-2">
+        <input type="checkbox" class="checkbox-input" name="allowNegative" [(ngModel)]="settings.allowNegative" />
+        {{ "SETTINGS_PAGE.ALLOW_NEGATIVE" | translate }}
+      </label>
+    </div>
+
+    <!-- Employees -->
+    <div *ngIf="activeTab === 'employee'" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.SHIFT_HOURS" | translate }}
+        <input class="modal-input" type="number" min="1" max="24" name="shiftHours" [(ngModel)]="settings.shiftHours" />
+      </label>
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.MAX_DISCOUNT" | translate }}
+        <input class="modal-input" type="number" min="0" max="100" name="maxDiscount" [(ngModel)]="settings.maxDiscount" />
+      </label>
+      <label class="checkbox-wrapper py-2">
+        <input type="checkbox" class="checkbox-input" name="requirePin" [(ngModel)]="settings.requirePin" />
+        {{ "SETTINGS_PAGE.REQUIRE_PIN" | translate }}
+      </label>
+      <label class="checkbox-wrapper py-2">
+        <input type="checkbox" class="checkbox-input" name="fingerprint" [(ngModel)]="settings.fingerprint" />
+        {{ "SETTINGS_PAGE.FINGERPRINT" | translate }}
+      </label>
+    </div>
+
+    <!-- Cart -->
+    <div *ngIf="activeTab === 'cart'" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.ROUNDING" | translate }}
+        <select class="modal-input" name="rounding" [(ngModel)]="settings.rounding">
+          <option *ngFor="let r of roundings" [value]="r">{{ r }} {{ settings.currency }}</option>
+        </select>
+      </label>
+      <div></div>
+      <label class="checkbox-wrapper py-2">
+        <input type="checkbox" class="checkbox-input" name="holdCarts" [(ngModel)]="settings.holdCarts" />
+        {{ "SETTINGS_PAGE.HOLD_CARTS" | translate }}
+      </label>
+      <label class="checkbox-wrapper py-2">
+        <input type="checkbox" class="checkbox-input" name="customerRequired" [(ngModel)]="settings.customerRequired" />
+        {{ "SETTINGS_PAGE.CUSTOMER_REQUIRED" | translate }}
+      </label>
+    </div>
+
+    <!-- Printing -->
+    <div *ngIf="activeTab === 'print'" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.PAPER" | translate }}
+        <select class="modal-input" name="paper" [(ngModel)]="settings.paper">
+          <option *ngFor="let p of papers" [value]="p">{{ p }}</option>
+        </select>
+      </label>
+      <div></div>
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.HEADER_TEXT" | translate }}
+        <input class="modal-input" name="headerText" [(ngModel)]="settings.headerText" />
+      </label>
+      <label class="flex flex-col gap-1">
+        {{ "SETTINGS_PAGE.FOOTER_TEXT" | translate }}
+        <input class="modal-input" name="footerText" [(ngModel)]="settings.footerText" />
+      </label>
+      <label class="checkbox-wrapper py-2">
+        <input type="checkbox" class="checkbox-input" name="showLogo" [(ngModel)]="settings.showLogo" />
+        {{ "SETTINGS_PAGE.SHOW_LOGO" | translate }}
+      </label>
+      <label class="checkbox-wrapper py-2">
+        <input type="checkbox" class="checkbox-input" name="showVat" [(ngModel)]="settings.showVat" />
+        {{ "SETTINGS_PAGE.SHOW_VAT" | translate }}
+      </label>
+      <label class="checkbox-wrapper py-2">
+        <input type="checkbox" class="checkbox-input" name="autoPrint" [(ngModel)]="settings.autoPrint" />
+        {{ "SETTINGS_PAGE.AUTO_PRINT" | translate }}
+      </label>
+      <div class="md:col-span-2">
+        <button type="button" class="btn-tab btn-tab-not-active gap-2" (click)="testPrint()">
+          <i class="fas fa-print" aria-hidden="true"></i>{{ "SETTINGS_PAGE.TEST_PRINT" | translate }}
         </button>
       </div>
-      <button class="btn-submit">Save</button>
     </div>
-    <ng-container *ngIf="activeTab === 'General'">
-      <div>
-        <h2>General settings</h2>
-      </div>
-    </ng-container>
-
-    <ng-container *ngIf="activeTab === 'Store Settings'">
-      <store-settings></store-settings>
-    </ng-container>
-
-    <ng-container *ngIf="activeTab === 'Employee Settings'">
-      <employee-settings></employee-settings>
-    </ng-container>
-
-    <ng-container *ngIf="activeTab === 'Cart Settings'">
-      <cart-settings></cart-settings>
-    </ng-container>
-
-    <ng-container *ngIf="activeTab === 'Print Settings'">
-      <print-settings></print-settings>
-    </ng-container>
-  </div>
+  </form>
 </section>

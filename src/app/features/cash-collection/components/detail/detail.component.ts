@@ -1,8 +1,10 @@
 import { CommonModule, Location } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { Router, ActivatedRoute } from "@angular/router";
-import { TranslateModule } from "@ngx-translate/core";
+import { ActivatedRoute } from "@angular/router";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { ToastyService } from "../../../../core/services/toasty.service";
+import { DAILY_CASH } from "../../data/daily-cash";
 
 @Component({
   selector: "app-detail",
@@ -27,15 +29,34 @@ export class DetailComponent {
 ];
 
 
+  private readonly statusKeys: Record<string, string> = {
+    Accepted: "CASH_COLLECTION.ACCEPTED",
+    Rejected: "CASH_COLLECTION.REJECTED",
+    "Re-Count": "CASH_COLLECTION.RE_COUNT",
+  };
+
   constructor(
-    private router: Router,
-    private route: ActivatedRoute,
-    private location: Location
+    route: ActivatedRoute,
+    private location: Location,
+    private toasty: ToastyService,
+    private translate: TranslateService,
   ) {
-    // Try to get navigation state data here
-    const nav = this.router.getCurrentNavigation();
-    this.employeeData = nav?.extras?.state?.["data"];
-    console.log("Data from navigation state:", this.employeeData);
+    // Looked up from the URL, so the page survives a refresh or a shared link.
+    const id = route.snapshot.paramMap.get("id");
+    this.employeeData = DAILY_CASH.find((row) => row.empId === id);
+  }
+
+  setStatus(status: "Accepted" | "Rejected" | "Re-Count") {
+    this.employeeData.status = status;
+    const msg = this.translate.instant("CASH_COLLECTION.STATUS_CHANGED", {
+      name: this.employeeData.empName,
+      status: this.translate.instant(this.statusKeys[status]),
+    });
+    status === "Accepted" ? this.toasty.success(msg) : this.toasty.warning(msg);
+  }
+
+  print() {
+    window.print();
   }
   goBack() {
     this.location.back();

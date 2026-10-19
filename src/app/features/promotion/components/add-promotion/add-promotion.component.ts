@@ -1,7 +1,9 @@
 import { CommonModule, Location } from "@angular/common";
 import { Component } from "@angular/core";
 import { AccordionComponent } from "../../../../shared/accordion/accordion.component";
-import { TranslateModule } from "@ngx-translate/core";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { FormsModule } from "@angular/forms";
+import { ToastyService } from "../../../../core/services/toasty.service";
 import { Router } from "@angular/router";
 import { AddModalComponent } from "../add-modal/add-modal.component";
 import { CheckIconComponent } from "../../../../shared/icons/check.component";
@@ -13,7 +15,8 @@ import { CheckIconComponent } from "../../../../shared/icons/check.component";
     CommonModule,
     TranslateModule,
     AddModalComponent,
-    CheckIconComponent
+    CheckIconComponent,
+    FormsModule,
   ],
   templateUrl: "./add-promotion.component.html",
 })
@@ -54,27 +57,60 @@ public categories = [
 ];
 
 
-  products = [
-    { name: "Pepsi 1litre" },
-    { name: "7Up 1litre" },
-    { name: "Coca Cola 1litre" },
+  public products = [
+    { name: "Pepsi 1litre", price: 500 },
+    { name: "7Up 1litre", price: 480 },
+    { name: "Coca Cola 1litre", price: 520 },
+    { name: "Mirinda 1litre", price: 470 },
+    { name: "Aquafina 1.5litre", price: 150 },
   ];
+  public search = "";
+  public selectedItems: { name: string; price: number; discount: string }[] = [
+    { name: "Pepsi 1litre", price: 500, discount: "" },
+  ];
+  public readonly settingColors = ["teal", "red", "orange", "emerald", "purple", "red-crimson"];
+
+  constructor(
+    private location: Location,
+    private router: Router,
+    private toasty: ToastyService,
+    private translate: TranslateService,
+  ) {}
+
+  get filteredProducts() {
+    const q = this.search.trim().toLowerCase();
+    return q ? this.products.filter((p) => p.name.toLowerCase().includes(q)) : this.products;
+  }
 
   addProduct(product: any) {
     this.selectedProduct = product;
     this.showModal = true;
   }
+
   handlePromotionSubmit(event: { product: any; discount: string }) {
-    console.log("Promotion submitted:", event);
-    // Add your logic here to save it
+    const { product, discount } = event;
+    const existing = this.selectedItems.find((i) => i.name === product.name);
+    if (existing) existing.discount = discount;
+    else this.selectedItems.push({ name: product.name, price: product.price, discount });
     this.showModal = false;
+    this.toasty.success(this.translate.instant("PROMOTIONS.ITEM_ADDED", { name: product.name }));
   }
-  constructor(private location: Location, private router: Router) {}
+
+  removeItem(item: { name: string }) {
+    this.selectedItems = this.selectedItems.filter((i) => i !== item);
+    this.toasty.info(this.translate.instant("PROMOTIONS.ITEM_REMOVED", { name: item.name }));
+  }
 
   goBack() {
     this.location.back();
   }
-  submit() {
+
+  submit(draft: boolean) {
+    if (!draft && this.selectedItems.length === 0) {
+      this.toasty.error(this.translate.instant("PROMOTIONS.ADD_ONE_ITEM"));
+      return;
+    }
+    this.toasty.success(this.translate.instant(draft ? "PROMOTIONS.DRAFT_SAVED" : "PROMOTIONS.CREATED"));
     this.router.navigate(["/promotions"]);
   }
 }

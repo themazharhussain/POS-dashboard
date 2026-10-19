@@ -1,97 +1,82 @@
 <section class="animate-fade-in mb-5 min-h-screen">
-  <div class="container px-3 py-1">
+  <div class="px-3 py-3 sm:px-4 lg:px-6">
     <!-- Header Section -->
-    <div class="grid grid-cols-1 gap-3 px-3 py-1 lg:grid-cols-4">
-      <!-- Title based on active tab -->
-      <div class="lg:col-span-1">
-        <h2 *ngIf="activeTab === 'items'" translate>INVENTORY.TITLE</h2>
-        <h2 *ngIf="activeTab === 'bills'" translate>INVENTORY.BILLS</h2>
-      </div>
+    <div class="mb-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+      <h2 *ngIf="activeTab === 'items'" translate>INVENTORY.TITLE</h2>
+      <h2 *ngIf="activeTab === 'bills'" translate>INVENTORY.BILLS</h2>
 
-      <!-- Buttons and Tabs -->
-      <div
-        class="flex flex-col flex-wrap gap-2 md:flex-row md:justify-end lg:col-span-3"
-      >
-        <!-- Item View Switcher (Only when items tab is active) -->
-        <div
-          *ngIf="activeTab === 'items'"
-          role="tablist"
-          class="border-primary flex w-full overflow-hidden rounded-lg border md:w-auto"
-        >
-          <!-- Grid View Button -->
-          <button
-            role="tab"
-            class="min-h-12 w-1/2 px-4 text-lg md:w-auto"
-            [ngClass]="{
-              'btn-tab-active': activeItemTab === 'grid',
-              'btn-tab-not-active': activeItemTab !== 'grid',
-            }"
-            (click)="setActiveItemTab('grid')"
+      <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap xl:justify-end">
+        <!-- View and section toggles share one row on phones -->
+        <div class="flex gap-2">
+          <div
+            *ngIf="activeTab === 'items'"
+            role="tablist"
+            class="border-primary flex flex-1 overflow-hidden rounded-lg border sm:flex-none"
           >
-            <i class="fa fa-grip text-2xl"></i>
-          </button>
+            <button
+              type="button"
+              role="tab"
+              class="min-h-12 flex-1 px-4"
+              [attr.aria-selected]="activeItemTab === 'grid'"
+              [attr.aria-label]="'COMMON.GRID_VIEW' | translate"
+              [ngClass]="activeItemTab === 'grid' ? 'btn-tab-active' : 'btn-tab-not-active'"
+              (click)="setActiveItemTab('grid')"
+            >
+              <i class="fa fa-grip text-xl" aria-hidden="true"></i>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="min-h-12 flex-1 px-4"
+              [attr.aria-selected]="activeItemTab === 'list'"
+              [attr.aria-label]="'COMMON.LIST_VIEW' | translate"
+              [ngClass]="activeItemTab === 'list' ? 'btn-tab-active' : 'btn-tab-not-active'"
+              (click)="setActiveItemTab('list')"
+            >
+              <i class="fa fa-list text-xl" aria-hidden="true"></i>
+            </button>
+          </div>
 
-          <!-- List View Button -->
-          <button
-            role="tab"
-            class="min-h-12 w-1/2 px-4 text-lg md:w-auto"
-            [ngClass]="{
-              'btn-tab-active': activeItemTab === 'list',
-              'btn-tab-not-active': activeItemTab !== 'list',
-            }"
-            (click)="setActiveItemTab('list')"
-          >
-            <i class="fa fa-list text-2xl"></i>
-          </button>
+          <div role="tablist" class="border-primary flex flex-1 overflow-hidden rounded-lg border sm:flex-none">
+            <button
+              type="button"
+              role="tab"
+              class="min-h-12 flex-1 px-4 text-base md:text-lg"
+              [attr.aria-selected]="activeTab === 'items'"
+              [ngClass]="activeTab === 'items' ? 'bg-primary text-white' : 'text-primary bg-white'"
+              (click)="setActiveTab('items')"
+            >
+              <span translate>INVENTORY.ITEMS</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="min-h-12 flex-1 px-4 text-base md:text-lg"
+              [attr.aria-selected]="activeTab === 'bills'"
+              [ngClass]="activeTab === 'bills' ? 'bg-primary text-white' : 'text-primary bg-white'"
+              (click)="setActiveTab('bills')"
+            >
+              <span translate>INVENTORY.BILLS</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Add Product Button -->
-        <button
-          *ngIf="activeTab === 'items'"
-          (click)="addProduct()"
-          role="button"
-          class="btn-add"
-        >
-          <i class="fa fa-plus-circle plus-icon"></i>
-          <span translate>INVENTORY.ADD_PRODUCT</span>
-        </button>
-
-        <!-- Import Products Button -->
-        <button *ngIf="activeTab === 'items'" role="button" class="btn-add">
-          <i class="fa fa-plus-circle plus-icon"></i>
-          <span translate>INVENTORY.IMPORT_PRODUCTS</span>
-        </button>
-
-        <!-- Main Tab Switcher (Items / Bills) -->
-        <div
-          role="tablist"
-          class="border-primary flex w-full overflow-hidden rounded-lg border md:w-auto"
-        >
-          <!-- Items Tab -->
-          <button
-            role="tab"
-            class="min-h-12 w-1/2 px-4 text-lg md:w-auto"
-            [ngClass]="{
-              'bg-primary text-white': activeTab === 'items',
-              'text-primary bg-white': activeTab !== 'items',
-            }"
-            (click)="setActiveTab('items')"
-          >
-            <span translate>INVENTORY.ITEMS</span>
+        <div *ngIf="activeTab === 'items'" class="grid grid-cols-2 gap-2 sm:flex">
+          <button type="button" (click)="addProduct()" class="btn-add">
+            <i class="fa fa-plus-circle" aria-hidden="true"></i>
+            <span translate>INVENTORY.ADD_PRODUCT</span>
           </button>
-
-          <!-- Bills Tab -->
-          <button
-            role="tab"
-            class="min-h-12 w-1/2 px-4 text-lg md:w-auto"
-            [ngClass]="{
-              'bg-primary text-white': activeTab === 'bills',
-              'text-primary bg-white': activeTab !== 'bills',
-            }"
-            (click)="setActiveTab('bills')"
-          >
-            <span translate>INVENTORY.BILLS</span>
+          <button type="button" class="btn-add" (click)="importInput.click()">
+            <i class="fa fa-file-import" aria-hidden="true"></i>
+            <span translate>INVENTORY.IMPORT_PRODUCTS</span>
           </button>
+          <input
+            #importInput
+            type="file"
+            accept=".csv,.xlsx,.xls"
+            class="hidden"
+            (change)="onImport(importInput)"
+          />
         </div>
       </div>
     </div>

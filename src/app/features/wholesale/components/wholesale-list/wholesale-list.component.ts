@@ -2,7 +2,8 @@ import { CommonModule } from "@angular/common";
 import { Component } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Router } from "@angular/router";
-import { TranslateModule } from "@ngx-translate/core";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { ToastyService } from "../../../../core/services/toasty.service";
 
 @Component({
   selector: "app-wholesale-list",
@@ -180,7 +181,19 @@ export class WholesaleListComponent {
   public tabs: string[] = ["price", "item", "short"];
   public activeBtn: string = "price";
  public notified : boolean = false
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private toasty: ToastyService,
+    private translate: TranslateService,
+  ) {}
+
+  /** No backend: confirm the chosen file and clear the input so it can be picked again. */
+  onImport(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    if (!file) return;
+    this.toasty.success(this.translate.instant("COMMON.FILE_IMPORTED", { name: file.name }));
+    input.value = "";
+  }
 
   addProduct() {
     this.router.navigate(["/inventory/add-product"]);

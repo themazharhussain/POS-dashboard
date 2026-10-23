@@ -1,59 +1,56 @@
-# BackofficeFrontend
+# NasPos BackOffice: POS admin dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.10.
+The back-office web app for a point-of-sale system. Store owners use it to track sales, stock, branches, cash collection, purchasing and promotions. It is built with Angular 19 and Tailwind CSS v4.
 
-## Development server
+**Live demo:** https://pos-dashboard-lac.vercel.app
 
-To start a local development server, run:
+> **Demo login:** `test@gmail.com` / `123456`. The app runs on the front end only, with mock data, so you can click through everything.
 
-```bash
-ng serve
+## Screenshots
+
+| Login | Dashboard |
+| --- | --- |
+| ![Login](docs/screenshots/login-desktop.png) | ![Dashboard](docs/screenshots/dashboard-desktop.png) |
+| **Items & Inventory** | **Cash Collection** |
+| ![Inventory](docs/screenshots/inventory-desktop.png) | ![Cash collection](docs/screenshots/cash-collection-desktop.png) |
+| **Promotions & Discounts** | **Reports** |
+| ![Promotions](docs/screenshots/promotions-desktop.png) | ![Reports](docs/screenshots/reports-desktop.png) |
+
+<p align="center">
+  <img src="docs/screenshots/login-mobile.png" width="220" alt="Login on mobile" />
+  <img src="docs/screenshots/dashboard-mobile.png" width="220" alt="Dashboard on mobile" />
+  <img src="docs/screenshots/inventory-mobile.png" width="220" alt="Inventory on mobile" />
+</p>
+
+## Features
+
+- **Dashboard:** daily sales, closings and sales by branch, shown in ApexCharts line and donut charts, plus low-stock alerts.
+- **Pages:** User roles and permissions, items and inventory (with product detail and add product), wholesale, stores and locations, cash collection, purchasing, promotions (discounts, coupons and membership offers), reports, suppliers and settings.
+- **Login:** an auth guard on every dashboard route, plus a redirect guard so a signed-in user doesn't see the login page again.
+- **Languages:** English and Arabic through `@ngx-translate`.
+- **Responsive:** on phones and tablets the sidebar collapses into a drawer.
+- Toast notifications (`ngx-toastr`) and reusable shared components (modal, accordion, loader, icons).
+
+## Tech stack
+
+Angular 19 (standalone components and lazy-loaded feature modules) · TypeScript · Tailwind CSS v4 · ApexCharts · ngx-translate · RxJS · deployed on Vercel
+
+## Project structure
+
+```
+src/app/
+  core/        services (auth) and HTTP interceptors
+  features/    one folder per area: dashboard, inventory, purchasing, promotion, …
+  layout/      header, sidebar, footer
+  shared/      reusable UI (modal, accordion, loader, icons)
+src/assets/i18n/   en.json, ar.json
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Run locally
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # http://localhost:4200
+npm run build      # production build in dist/
+npm test           # Karma unit tests
 ```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
